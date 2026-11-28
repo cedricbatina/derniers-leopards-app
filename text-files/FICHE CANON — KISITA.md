@@ -2,7 +2,7 @@ FICHE CANON — KISITA
 
 ## Parenté — ne plus écrire « nom à retrouver »
 
-La sœur de Kinuani est **Ma Ntombo** (`ma-ntombo`). **Ma Lukula** est la mère de Kisita, donc grand-mère de Kinuani et de Ma Ntombo. Ce n’est pas la belle-sœur de Mutinu.
+La sœur de Kinuani est **Ma Ntombo** (`ma-ntombo`). **Ma Mbizi** est la mère de Kisita ; Ma Lukula est la mère de Musakanda, Tusikila et Kana, et grand-mère maternelle de Kinuani et Ma Ntombo. Kisita est cousine maternelle de Musakanda et Tusikila (Founder, 28 novembre 2026). Kisita n'a pas d'enfant ; elle prend en charge Ntombo et se consacre particulièrement à la cohésion intérieure du clan. Ce n’est pas la belle-sœur de Mutinu.
 
 1) Identité
 
