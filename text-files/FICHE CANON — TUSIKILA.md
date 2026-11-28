@@ -1,10 +1,10 @@
 # FICHE CANON — Maa Tusikila
 
-Figure maternelle/citadine majeure dans les négociations de dot. Après le jour de Mpika, elle reçoit Kinuani et Mutinu dans sa concession et influence les démarches auprès de Ta Mualu. Elle est aussi retenue comme sœur de Nzongo vivant en ville, mariée à Matadi Luanda.
+Figure maternelle/citadine majeure dans les négociations de dot. Après le jour de Mpika, elle reçoit Kinuani et Mutinu dans sa concession et influence les démarches auprès de Ta Mualu. Elle est fille de Ma Lukula, sœur maternelle de Musakanda et Kana, nièce maternelle de Nzongo et épouse de Ta Ndala (Founder, 28 novembre 2026). L'ancienne attribution Matadi Luanda est supplantée pour le rôle de mari ; identité distincte éventuelle à vérifier.
 
-Période : 1638-1641
+Période : attestée dès Mfuti en juin 1636 ; installation vers 1633.
 
-Relations : Sœur de Nzongo ; épouse de Matadi Luanda ; intermédiaire auprès de Ta Mualu ; liée à Mutinu et Kinuani.
+Relations : nièce maternelle de Nzongo ; épouse de Ta Ndala ; tante maternelle et tutrice de Kinuani ; intermédiaire auprès de Ta Mualu ; liée à Mutinu.
 
 Désir : contrôler les alliances (Mutinu comme pièce maîtresse).
 
@@ -218,3 +218,6 @@ Pendant **environ le premier mois** de sa vie au couvent, Mutinu garde cette ran
 ## Complément Founder — 21 novembre 2026 : intercession et formation de Mutinu
 
 **Ordre des événements** : la préparation prénuptiale de **Mutinu** auprès de ses tantes précède son entrée au couvent, à une époque où les tractations de **Mama Tusikila** lui font espérer son mariage avec Kinuani. Tusikila intercède ensuite à **Kuimba** et se confronte à **Kisita**, qui impose une initiation exigeante au **Kikumbi** dans un couvent féminin d'élite. Kisita espère ainsi décourager Mutinu, sans y parvenir. **Nzongo** accélère plus tard les démarches du mariage sans que Mutinu en soit informée pendant son initiation ; elle sort après environ un an, bien qu'elle eût souhaité continuer. Kikumbi est la discipline, pas le couvent. Référence : registre Founder, complément du 21 novembre 2026.
+
+## Arbitrage Founder — 28 novembre 2026
+Tusikila privilégie les voyages, le commerce, les réseaux extérieurs et le poids matériel du clan. Son mari ne pratique pas quotidiennement le Bukongo, suscitant les réticences de Nzongo. Après la mort de Musakanda, elle reproche à Kisita les soins insuffisants ; la tutelle familiale de Kinuani lui revient, tandis que Kisita prend en charge Ntombo et Nzongo oriente Kinuani vers le couvent. Trois ans de séparation avant juin 1636 ; Kinuani cherche sa concession et Mutinu l'y conduit lors de leur première rencontre. Tusikila est surprise par sa promotion et sa présence. Cet arbitrage supplante les formulations incompatibles plus haut ; aucune nouvelle scène.
