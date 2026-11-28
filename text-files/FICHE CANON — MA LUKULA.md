@@ -4,7 +4,7 @@
 
 Nom : **Ma Lukula**. Identifiant existant : `ma-lukula`.
 
-Fille de **Ma Suenita**. Sœur de **Ne Nzongo**. Mère de **Kisita**, **Ma Musakanda**, Ma Ndialu (en parenté), Ma Nsona, Ma Nkusu, Ta Mbemba, Ma Luya, Ta Mudongo.
+Fille de **Ma Suenita**. Sœur de **Ne Nzongo**. Mère de **Ma Musakanda**, **Mama Tusikila** et **Kana**. Ma Nsona, Ma Nkusu, Ta Mbemba, Ma Luya et Ta Mudongo restent rattachés selon le canon antérieur. Kisita est fille de Ma Mbizi ; Ma Ndialu est sœur de Lukula, non sa fille (Founder, 28 novembre 2026).
 
 Par Ma Musakanda, elle est la **grand-mère maternelle** de Kinuani et de **Ma Ntombo**.
 
