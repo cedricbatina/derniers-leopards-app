@@ -86,7 +86,7 @@ const narrativeSpacesLoading = computed(() => narrativeSpaces.value.some(space =
 const narrativeSpacesSummary = computed(() => narrativeSpaces.value
   .map(space => `${space.label}: ${space.count}`)
   .join(', '))
-const canManage = computed(() => data.value?.project?.can_manage !== false)
+const canManage = computed(() => data.value?.project?.can_manage === true)
 
 const saving = ref(false)
 const deleting = ref(false)

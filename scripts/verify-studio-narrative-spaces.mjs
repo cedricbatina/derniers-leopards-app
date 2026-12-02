@@ -23,6 +23,10 @@ if (!component.includes('aria-labelledby="narrative-spaces-heading"')) {
   throw new Error('Narrative spaces section needs an accessible label')
 }
 
+if (!component.includes('data.value?.project?.can_manage === true')) {
+  throw new Error('Project management controls must deny access until the API confirms it')
+}
+
 if (!component.includes(':aria-label="space.ariaLabel"')) {
   throw new Error('Narrative space links need descriptive accessible names')
 }
