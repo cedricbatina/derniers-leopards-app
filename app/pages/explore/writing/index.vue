@@ -7,10 +7,11 @@ const localePath = useLocalePath()
 const config = useRuntimeConfig()
 const canonicalPath = computed(() => localePath('/explore/writing'))
 const canonicalUrl = computed(() => config.public?.SITE_URL ? new URL(canonicalPath.value, config.public.SITE_URL).toString() : canonicalPath.value)
+const ogImage = computed(() => config.public?.SITE_URL ? new URL('/images/logo-sonekeno.png', config.public.SITE_URL).toString() : '/images/logo-sonekeno.png')
 const title = computed(() => `${t('explore.index.cards.writing.title')} — Sonekeno`)
 const description = computed(() => t('explore.index.cards.writing.desc'))
 
-useSeoMeta({ title: () => title.value, description: () => description.value, ogTitle: () => title.value, ogDescription: () => description.value, ogType: 'website', ogUrl: () => canonicalUrl.value, twitterCard: 'summary' })
+useSeoMeta({ title: () => title.value, description: () => description.value, ogTitle: () => title.value, ogDescription: () => description.value, ogType: 'website', ogUrl: () => canonicalUrl.value, ogImage: () => ogImage.value, twitterCard: 'summary_large_image', twitterTitle: () => title.value, twitterDescription: () => description.value, twitterImage: () => ogImage.value })
 useHead(() => ({
   link: [{ rel: 'canonical', href: canonicalUrl.value }],
   script: [{ type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: title.value, description: description.value, inLanguage: locale.value, url: canonicalUrl.value }) }],

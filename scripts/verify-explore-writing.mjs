@@ -5,6 +5,9 @@ const page = await readFile(new URL('../app/pages/explore/writing/index.vue', im
 
 assert.match(page, /useSeoMeta/)
 assert.match(page, /application\/ld\+json/)
+assert.match(page, /const ogImage/)
+assert.match(page, /ogImage: \(\) => ogImage\.value/)
+assert.match(page, /twitterImage: \(\) => ogImage\.value/)
 assert.match(page, /to: '\/studio\/projects'/)
 assert.match(page, /to: '\/explore\/structuring'/)
 assert.match(page, /to: '\/explore\/access'/)
