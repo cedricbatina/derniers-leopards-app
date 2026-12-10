@@ -43,6 +43,11 @@ if (!component.includes('role="status" aria-live="polite" aria-atomic="true"')) 
   throw new Error('Narrative spaces need to announce loading and resolved counts')
 }
 
+const shortcutFocusClass = 'class="card focus-ring transition-colors hover:bg-surface2"'
+if ((component.match(new RegExp(shortcutFocusClass, 'g')) || []).length !== 6) {
+  throw new Error('Workspace shortcuts must expose visible keyboard focus states')
+}
+
 const readOnlyFields = [
   'form.title',
   'form.status',

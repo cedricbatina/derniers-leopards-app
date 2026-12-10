@@ -253,7 +253,7 @@ async function removeProject () {
     <!-- Workspace shortcuts -->
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <template v-if="booksCount > 0">
-        <NuxtLink class="card hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/books`)">
+        <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/books`)">
           <div class="card-body">
             <div class="font-extrabold">{{ t('studio.project.books') }}</div>
             <div class="text-xs text-muted mt-1">{{ t('studio.project.booksHint') }}</div>
@@ -261,35 +261,35 @@ async function removeProject () {
         </NuxtLink>
       </template>
 
-      <NuxtLink class="card hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/characters`)">
+      <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/characters`)">
         <div class="card-body">
           <div class="font-extrabold">{{ t('domain.character.plural') }}</div>
           <div class="text-xs text-muted mt-1">{{ t('studio.project.charactersHint') }}</div>
         </div>
       </NuxtLink>
 
-      <NuxtLink class="card hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/scenes`)">
+      <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/scenes`)">
         <div class="card-body">
           <div class="font-extrabold">{{ t('domain.scene.plural') }}</div>
           <div class="text-xs text-muted mt-1">{{ t('studio.project.scenesHint') }}</div>
         </div>
       </NuxtLink>
 
-      <NuxtLink class="card hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/timeline`)">
+      <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/timeline`)">
         <div class="card-body">
           <div class="font-extrabold">{{ t('domain.timeline.plural') }}</div>
           <div class="text-xs text-muted mt-1">{{ t('studio.project.timelineHint') }}</div>
         </div>
       </NuxtLink>
 
-      <NuxtLink class="card hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/glossary`)">
+      <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/glossary`)">
         <div class="card-body">
           <div class="font-extrabold">{{ t('studio.project.glossary') }}</div>
           <div class="text-xs text-muted mt-1">{{ t('studio.project.glossaryHint') }}</div>
         </div>
       </NuxtLink>
 
-      <NuxtLink class="card hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/todos`)">
+      <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/todos`)">
         <div class="card-body">
           <div class="font-extrabold">{{ $t('domain.todo.plural') }}</div>
           <div class="text-xs text-muted mt-1">{{ $t('domain.todo.projectTodos') }}</div>
