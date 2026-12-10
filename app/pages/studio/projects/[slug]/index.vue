@@ -15,25 +15,25 @@ const { data, pending, refresh, error } = await useFetch(() => `/api/projects/${
   headers: useRequestHeaders(['cookie']),
 })
 
-const { data: booksData, pending: booksPending } = await useFetch(() => `/api/projects/${slug.value}/books`, {
+const { data: booksData, pending: booksPending, error: booksError } = await useFetch(() => `/api/projects/${slug.value}/books`, {
   $fetch: apiFetch,
   credentials: 'include',
   headers: useRequestHeaders(['cookie']),
 })
 
-const { data: charactersData, pending: charactersPending } = await useFetch(() => `/api/projects/${slug.value}/characters`, {
+const { data: charactersData, pending: charactersPending, error: charactersError } = await useFetch(() => `/api/projects/${slug.value}/characters`, {
   $fetch: apiFetch,
   credentials: 'include',
   headers: useRequestHeaders(['cookie']),
 })
 
-const { data: scenesData, pending: scenesPending } = await useFetch(() => `/api/projects/${slug.value}/scenes`, {
+const { data: scenesData, pending: scenesPending, error: scenesError } = await useFetch(() => `/api/projects/${slug.value}/scenes`, {
   $fetch: apiFetch,
   credentials: 'include',
   headers: useRequestHeaders(['cookie']),
 })
 
-const { data: timelineData, pending: timelinePending } = await useFetch(() => `/api/projects/${slug.value}/timeline`, {
+const { data: timelineData, pending: timelinePending, error: timelineError } = await useFetch(() => `/api/projects/${slug.value}/timeline`, {
   $fetch: apiFetch,
   credentials: 'include',
   headers: useRequestHeaders(['cookie']),
@@ -46,6 +46,7 @@ const narrativeSpaces = computed(() => [
     icon: 'mdi:bookshelf',
     count: booksCount.value,
     pending: booksPending.value,
+    available: !booksPending.value && !booksError.value && Array.isArray(booksData.value?.books),
     to: `/studio/projects/${slug.value}/books`,
     label: t('studio.project.books'),
     hint: t('studio.project.booksHint'),
@@ -56,6 +57,7 @@ const narrativeSpaces = computed(() => [
     icon: 'mdi:account-group-outline',
     count: charactersData.value?.characters?.length || 0,
     pending: charactersPending.value,
+    available: !charactersPending.value && !charactersError.value && Array.isArray(charactersData.value?.characters),
     to: `/studio/projects/${slug.value}/characters`,
     label: t('domain.character.plural'),
     hint: t('studio.project.charactersHint'),
@@ -66,6 +68,7 @@ const narrativeSpaces = computed(() => [
     icon: 'mdi:movie-open-outline',
     count: scenesData.value?.scenes?.length || 0,
     pending: scenesPending.value,
+    available: !scenesPending.value && !scenesError.value && Array.isArray(scenesData.value?.scenes),
     to: `/studio/projects/${slug.value}/scenes`,
     label: t('domain.scene.plural'),
     hint: t('studio.project.scenesHint'),
@@ -76,6 +79,7 @@ const narrativeSpaces = computed(() => [
     icon: 'mdi:timeline-text-outline',
     count: timelineData.value?.events?.length || 0,
     pending: timelinePending.value,
+    available: !timelinePending.value && !timelineError.value && Array.isArray(timelineData.value?.events),
     to: `/studio/projects/${slug.value}/timeline`,
     label: t('domain.timeline.plural'),
     hint: t('studio.project.timelineHint'),
@@ -84,9 +88,14 @@ const narrativeSpaces = computed(() => [
 ])
 const narrativeSpacesLoading = computed(() => narrativeSpaces.value.some(space => space.pending))
 const narrativeSpacesSummary = computed(() => narrativeSpaces.value
-  .map(space => `${space.label}: ${space.count}`)
+  .map(space => `${space.label}: ${space.available ? space.count : "—"}`)
   .join(', '))
 const canManage = computed(() => data.value?.project?.can_manage === true)
+
+const nextAction = computed(() => {
+  if (!canManage.value || error.value || !narrativeSpaces.value.every(space => space.available)) return null
+  return narrativeSpaces.value.find(space => space.count === 0) || null
+})
 
 const saving = ref(false)
 const deleting = ref(false)
@@ -229,7 +238,7 @@ async function removeProject () {
           v-for="space in narrativeSpaces"
           :key="space.key"
           class="group p-4 focus-ring hover:bg-surface2 transition-colors"
-          :aria-label="space.ariaLabel"
+          :aria-label="space.available ? space.ariaLabel : space.label"
           :to="localePath(space.to)"
         >
           <div class="flex items-start justify-between gap-3">
@@ -238,7 +247,7 @@ async function removeProject () {
             </div>
             <span class="text-2xl font-extrabold tabular-nums">
               <Icon v-if="space.pending" name="mdi:loading" class="animate-spin motion-reduce:animate-none text-base text-muted" aria-hidden="true" />
-              <template v-else>{{ space.count }}</template>
+              <template v-else>{{ space.available ? space.count : "—" }}</template>
             </span>
           </div>
           <div class="mt-5 font-bold group-hover:text-primary">{{ space.label }}</div>
@@ -248,6 +257,17 @@ async function removeProject () {
       <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {{ narrativeSpacesLoading ? t('studio.project.narrativeSpacesLoading') : narrativeSpacesSummary }}
       </p>
+    </section>
+
+    <section v-if="nextAction" class="card border-primary/20">
+      <NuxtLink class="card-body flex items-center gap-3 focus-ring hover:bg-surface2" :to="localePath(nextAction.to)">
+        <Icon :name="nextAction.icon" class="text-2xl text-primary" aria-hidden="true" />
+        <div class="flex-1">
+          <h2 class="font-bold">{{ nextAction.label }}</h2>
+          <p class="text-sm text-muted">{{ nextAction.hint }}</p>
+        </div>
+        <Icon name="mdi:arrow-right" aria-hidden="true" />
+      </NuxtLink>
     </section>
 
     <!-- Workspace shortcuts -->
