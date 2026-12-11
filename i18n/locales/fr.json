@@ -603,6 +603,7 @@
     "project": {
       "title": "Projet",
       "narrativeSpaces": "Espaces narratifs",
+      "workspaceShortcuts": "Raccourcis de l’espace de travail",
       "narrativeSpacesHint": "Repère en un regard les éléments déjà structurés dans ce projet.",
       "narrativeSpacesLoading": "Chargement des espaces narratifs…",
       "narrativeSpaceAria": "Ouvrir {label} : {count} élément(s). {hint}",

@@ -23,6 +23,10 @@ if (!component.includes('aria-labelledby="narrative-spaces-heading"')) {
   throw new Error('Narrative spaces section needs an accessible label')
 }
 
+if (!component.includes('aria-labelledby="workspace-shortcuts-heading"') || !component.includes("t('studio.project.workspaceShortcuts')")) {
+  throw new Error('Workspace shortcuts need a localized accessible heading')
+}
+
 if (!component.includes('data.value?.project?.can_manage === true')) {
   throw new Error('Project management controls must deny access until the API confirms it')
 }

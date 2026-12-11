@@ -279,8 +279,9 @@ async function removeProject () {
       </NuxtLink>
     </section>
 
-    <!-- Workspace shortcuts -->
-    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <section aria-labelledby="workspace-shortcuts-heading">
+      <h2 id="workspace-shortcuts-heading" class="sr-only">{{ t('studio.project.workspaceShortcuts') }}</h2>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <template v-if="booksCount > 0">
         <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/books`)">
           <div class="card-body">
@@ -324,6 +325,7 @@ async function removeProject () {
           <div class="text-xs text-muted mt-1">{{ $t('domain.todo.projectTodos') }}</div>
         </div>
       </NuxtLink>
-    </div>
+      </div>
+    </section>
   </div>
 </template>
