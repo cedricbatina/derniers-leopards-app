@@ -198,7 +198,7 @@ onBeforeUnmount(() => {
               </div>
               <Icon name="mdi:arrow-right" class="text-xl opacity-60" aria-hidden="true" />
             </div>
-            <div class="font-extrabold title-gradient">{{ t('explore.index.features.structuring.title') }}</div>
+            <h3 class="font-extrabold title-gradient">{{ t('explore.index.features.structuring.title') }}</h3>
             <p class="text-sm text-muted">{{ t('explore.index.features.structuring.desc') }}</p>
           </div>
         </div>
@@ -214,7 +214,7 @@ onBeforeUnmount(() => {
               </div>
               <Icon name="mdi:arrow-right" class="text-xl opacity-60" aria-hidden="true" />
             </div>
-            <div class="font-extrabold title-gradient">{{ t('explore.index.features.timeline.title') }}</div>
+            <h3 class="font-extrabold title-gradient">{{ t('explore.index.features.timeline.title') }}</h3>
             <p class="text-sm text-muted">{{ t('explore.index.features.timeline.desc') }}</p>
           </div>
         </div>
@@ -230,7 +230,7 @@ onBeforeUnmount(() => {
               </div>
               <Icon name="mdi:arrow-right" class="text-xl opacity-60" aria-hidden="true" />
             </div>
-            <div class="font-extrabold title-gradient">{{ t('explore.index.features.access.title') }}</div>
+            <h3 class="font-extrabold title-gradient">{{ t('explore.index.features.access.title') }}</h3>
             <p class="text-sm text-muted">{{ t('explore.index.features.access.desc') }}</p>
           </div>
         </div>
@@ -324,7 +324,7 @@ onBeforeUnmount(() => {
               <Icon name="mdi:rocket-launch-outline" aria-hidden="true" />
               {{ t('explore.index.workflow.badge') }}
             </div>
-            <div class="font-extrabold text-lg title-gradient">{{ t('explore.index.workflow.title') }}</div>
+            <h2 class="font-extrabold text-lg title-gradient">{{ t('explore.index.workflow.title') }}</h2>
             <p class="text-sm text-muted">{{ t('explore.index.workflow.desc') }}</p>
           </div>
           <div class="btn btn-ghost">
