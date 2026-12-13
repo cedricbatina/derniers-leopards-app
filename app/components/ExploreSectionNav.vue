@@ -107,6 +107,7 @@ function overviewActive() {
             :key="link.to"
             :to="localePath(link.to)"
             class="explore-mini-pill focus-ring inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition"
+            :aria-current="isActive(link.to) ? 'page' : undefined"
             :class="isActive(link.to)
               ? 'border-brand bg-brand/12 text-brand'
               : 'border-border hover:border-brand text-text'"
