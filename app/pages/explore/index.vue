@@ -108,11 +108,11 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- POUR QUI -->
-    <div class="card js-reveal">
+    <section class="card js-reveal" aria-labelledby="explore-for-who-title">
       <div class="card-body">
         <div class="flex items-center justify-between gap-3">
           <div class="space-y-1">
-            <div class="font-extrabold title-gradient">{{ t('explore.index.forWho.title') }}</div>
+            <h2 id="explore-for-who-title" class="font-extrabold title-gradient">{{ t('explore.index.forWho.title') }}</h2>
             <div class="text-sm text-muted">{{ t('explore.index.forWho.subtitle') }}</div>
           </div>
           <div class="badge">
@@ -183,10 +183,11 @@ onBeforeUnmount(() => {
           </NuxtLink>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- FONCTIONS -->
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-labelledby="explore-features-title">
+      <h2 id="explore-features-title" class="sr-only">{{ t('explore.sectionNav.links.features') }}</h2>
       <NuxtLink :to="localePath('/explore/structuring')" class="card-link js-reveal">
         <div class="card card-hover card-accent accent-earth">
           <div class="card-body space-y-2">
@@ -197,7 +198,7 @@ onBeforeUnmount(() => {
               </div>
               <Icon name="mdi:arrow-right" class="text-xl opacity-60" aria-hidden="true" />
             </div>
-            <div class="font-extrabold title-gradient">{{ t('explore.index.features.structuring.title') }}</div>
+            <h3 class="font-extrabold title-gradient">{{ t('explore.index.features.structuring.title') }}</h3>
             <p class="text-sm text-muted">{{ t('explore.index.features.structuring.desc') }}</p>
           </div>
         </div>
@@ -213,7 +214,7 @@ onBeforeUnmount(() => {
               </div>
               <Icon name="mdi:arrow-right" class="text-xl opacity-60" aria-hidden="true" />
             </div>
-            <div class="font-extrabold title-gradient">{{ t('explore.index.features.timeline.title') }}</div>
+            <h3 class="font-extrabold title-gradient">{{ t('explore.index.features.timeline.title') }}</h3>
             <p class="text-sm text-muted">{{ t('explore.index.features.timeline.desc') }}</p>
           </div>
         </div>
@@ -229,19 +230,19 @@ onBeforeUnmount(() => {
               </div>
               <Icon name="mdi:arrow-right" class="text-xl opacity-60" aria-hidden="true" />
             </div>
-            <div class="font-extrabold title-gradient">{{ t('explore.index.features.access.title') }}</div>
+            <h3 class="font-extrabold title-gradient">{{ t('explore.index.features.access.title') }}</h3>
             <p class="text-sm text-muted">{{ t('explore.index.features.access.desc') }}</p>
           </div>
         </div>
       </NuxtLink>
-    </div>
+    </section>
 
     <!-- MODULES -->
-    <div class="card js-reveal">
+    <section class="card js-reveal" aria-labelledby="explore-modules-title">
       <div class="card-body">
         <div class="flex items-center justify-between gap-3">
           <div class="space-y-1">
-            <div class="font-extrabold title-gradient">{{ t('explore.index.modules.title') }}</div>
+            <h2 id="explore-modules-title" class="font-extrabold title-gradient">{{ t('explore.index.modules.title') }}</h2>
             <div class="text-sm text-muted">{{ t('explore.index.modules.subtitle') }}</div>
           </div>
           <div class="badge">
@@ -312,7 +313,7 @@ onBeforeUnmount(() => {
           </NuxtLink>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- WORKFLOW -->
     <NuxtLink :to="localePath('/explore/workflow')" class="card-link js-reveal">
@@ -323,7 +324,7 @@ onBeforeUnmount(() => {
               <Icon name="mdi:rocket-launch-outline" aria-hidden="true" />
               {{ t('explore.index.workflow.badge') }}
             </div>
-            <div class="font-extrabold text-lg title-gradient">{{ t('explore.index.workflow.title') }}</div>
+            <h2 class="font-extrabold text-lg title-gradient">{{ t('explore.index.workflow.title') }}</h2>
             <p class="text-sm text-muted">{{ t('explore.index.workflow.desc') }}</p>
           </div>
           <div class="btn btn-ghost">
