@@ -32,21 +32,21 @@
             >
               <NuxtLink
                 :to="switchLocalePath('fr')"
-                class="lang-chip"
+                class="lang-chip focus-ring"
                 :class="{ 'lang-chip--active': locale === 'fr' }"
               >
                 {{ t('lang.fr') }}
               </NuxtLink>
               <NuxtLink
                 :to="switchLocalePath('en')"
-                class="lang-chip"
+                class="lang-chip focus-ring"
                 :class="{ 'lang-chip--active': locale === 'en' }"
               >
                 {{ t('lang.en') }}
               </NuxtLink>
               <NuxtLink
                 :to="switchLocalePath('pt')"
-                class="lang-chip"
+                class="lang-chip focus-ring"
                 :class="{ 'lang-chip--active': locale === 'pt' }"
               >
                 {{ t('lang.pt') }}
@@ -142,16 +142,16 @@
           </div>
         </div>
         <div class="flex flex-col md:flex-row md:items-center gap-3">
-          <NuxtLink :to="localePath('/mentions')" class="footer-link">Mentions légales</NuxtLink>
-          <NuxtLink :to="localePath('/cgu')" class="footer-link">CGU</NuxtLink>
-          <NuxtLink :to="localePath('/privacy')" class="footer-link">Confidentialité</NuxtLink>
-          <NuxtLink :to="localePath('/contact')" class="footer-link">Contact</NuxtLink>
-          <NuxtLink :to="localePath('/docs')" class="footer-link">Documentation</NuxtLink>
-          <NuxtLink :to="localePath('/services')" class="footer-link">Services & API</NuxtLink>
-          <a href="https://github.com/cedricbatina/derniers-leopards-app" target="_blank" rel="noopener" class="footer-link">
+          <NuxtLink :to="localePath('/mentions')" class="footer-link focus-ring">Mentions légales</NuxtLink>
+          <NuxtLink :to="localePath('/cgu')" class="footer-link focus-ring">CGU</NuxtLink>
+          <NuxtLink :to="localePath('/privacy')" class="footer-link focus-ring">Confidentialité</NuxtLink>
+          <NuxtLink :to="localePath('/contact')" class="footer-link focus-ring">Contact</NuxtLink>
+          <NuxtLink :to="localePath('/docs')" class="footer-link focus-ring">Documentation</NuxtLink>
+          <NuxtLink :to="localePath('/services')" class="footer-link focus-ring">Services & API</NuxtLink>
+          <a href="https://github.com/cedricbatina/derniers-leopards-app" target="_blank" rel="noopener" class="footer-link focus-ring">
             <Icon name="mdi:github" class="mr-1" /> GitHub
           </a>
-          <a href="https://twitter.com/sonekeno" target="_blank" rel="noopener" class="footer-link">
+          <a href="https://twitter.com/sonekeno" target="_blank" rel="noopener" class="footer-link focus-ring">
             <Icon name="mdi:twitter" class="mr-1" /> Twitter
           </a>
         </div>
