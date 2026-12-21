@@ -96,27 +96,27 @@
             <span>{{ t('nav.characters') }}</span>
           </NuxtLink>
 
-          <NuxtLink :to="localePath('/explore/scenes')" class="pill" active-class="pill-active">
+          <NuxtLink :to="localePath('/explore/scenes')" class="pill focus-ring" active-class="pill-active">
             <Icon name="mdi:movie-open" aria-hidden="true" />
             <span>{{ t('nav.scenes') }}</span>
           </NuxtLink>
 
-          <NuxtLink :to="localePath('/explore/timeline')" class="pill" active-class="pill-active">
+          <NuxtLink :to="localePath('/explore/timeline')" class="pill focus-ring" active-class="pill-active">
             <Icon name="mdi:timeline" aria-hidden="true" />
             <span>{{ t('nav.timeline') }}</span>
           </NuxtLink>
 
-          <NuxtLink :to="localePath('/explore/glossary')" class="pill" active-class="pill-active">
+          <NuxtLink :to="localePath('/explore/glossary')" class="pill focus-ring" active-class="pill-active">
             <Icon name="mdi:book-open-page-variant" aria-hidden="true" />
             <span>{{ t('nav.glossary') }}</span>
           </NuxtLink>
 
-          <NuxtLink :to="localePath('/studio/projects')" class="pill pill-primary" active-class="pill-active">
+          <NuxtLink :to="localePath('/studio/projects')" class="pill pill-primary focus-ring" active-class="pill-active">
             <Icon name="mdi:briefcase" aria-hidden="true" />
             <span>{{ t('nav.studio') }}</span>
           </NuxtLink>
 
-          <NuxtLink v-if="isAuthed" :to="localePath('/studio/todos')" class="pill" active-class="pill-active">
+          <NuxtLink v-if="isAuthed" :to="localePath('/studio/todos')" class="pill focus-ring" active-class="pill-active">
             <Icon name="mdi:checkbox-marked-outline" aria-hidden="true" />
             <span>{{ t('domain.todo.plural') }}</span>
           </NuxtLink>
