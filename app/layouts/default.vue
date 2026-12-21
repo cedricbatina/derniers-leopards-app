@@ -91,7 +91,7 @@
             <span>{{ t('nav.guide') }}</span>
           </NuxtLink>
 
-          <NuxtLink :to="localePath('/explore/characters')" class="pill" active-class="pill-active">
+          <NuxtLink :to="localePath('/explore/characters')" class="pill focus-ring" active-class="pill-active">
             <Icon name="mdi:account-group" aria-hidden="true" />
             <span>{{ t('nav.characters') }}</span>
           </NuxtLink>
