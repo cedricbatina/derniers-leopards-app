@@ -1,0 +1,424 @@
+🧭 Journal de développement — Sonekeno
+
+Période : ~48h (hier → aujourd’hui)
+État : fondations techniques + produit solidifiées
+
+1. Clarification produit & vision
+Nom & positionnement
+
+Application : Sonekeno
+
+Nature :
+Plateforme / espace culturel de création
+→ écriture, structuration d’univers, préparation transmédia (roman, saga, série, jeu, essais…)
+
+Principe clé validé
+
+Project = univers / entité éditoriale
+
+Book = œuvre dans un projet
+(ex : tome, essai, recueil, livret, etc.)
+
+Characters / Scenes / Timeline / Glossary
+→ toujours rattachés à un project
+
+➡️ Cette modélisation permet :
+
+une franchise (plusieurs livres, formats, périodes)
+
+des projets non-livres (jeu vidéo, essais, cartes, bible de prod…)
+
+2. Base de données — stabilisation majeure
+2.1 Projects
+
+Table projects créée et stabilisée
+
+Champs :
+
+slug, title, title_en, title_pt
+
+logline, pitch
+
+status
+
+deleted_at (soft delete)
+
+Index et contraintes OK
+
+Accès propriétaire strict (owner_id)
+
+2.2 Books
+
+Table books conservée
+
+Relation : books.project_id
+
+Un projet peut avoir plusieurs books
+
+Premier book existant :
+
+Les derniers léopards — Tome 1
+
+👉 Décision importante :
+
+les sous-titres (Kikongo / FR / EN) seront portés par books
+
+ajout prévu : subtitle, subtitle_fr, subtitle_kg, etc. (à faire plus tard, via migration propre)
+
+3. Contenus narratifs — cohérence & performance
+3.1 Scenes
+
+Ajout du champ :
+
+content LONGTEXT → texte d’écriture réel
+
+Soft delete :
+
+deleted_at
+
+Indexation améliorée :
+
+(project_id, chapter_id, scene_no)
+
+Unicité corrigée :
+
+UNIQUE (project_id, slug)
+
+suppression des uniques globaux dangereux
+
+3.2 Characters
+
+Soft delete ajouté (deleted_at)
+
+Unicité par projet :
+
+UNIQUE (project_id, slug)
+
+3.3 Alignement général
+
+Tous les SELECT sensibles filtrent désormais :
+
+deleted_at IS NULL
+
+
+Les routes API gèrent :
+
+listing normal
+
+listing “trash”
+
+restore depuis la corbeille
+
+4. API — structuration propre (CRUD-first)
+4.1 Projects API
+
+GET /api/projects
+
+ignore les projets supprimés
+
+GET /api/projects/:slug
+
+DELETE /api/projects/:slug
+
+remplacé par soft delete
+
+Prévu :
+
+restore
+
+?trashed=1
+
+4.2 Scenes API
+
+CRUD complet
+
+Soft delete + restore
+
+Listing avec :
+
+?trashed=1
+
+?chapter_id=
+
+?q=
+
+Sécurité :
+
+vérification project → chapter → scene
+
+slug immuable
+
+4.3 Characters API
+
+Même logique que scenes
+
+Route restore.post.js validée
+
+➡️ Principe posé :
+
+aucune vue avant un CRUD API propre et sécurisé
+
+5. Auth & sécurité (rappel)
+
+JWT access + refresh (cookies HttpOnly)
+
+Sessions persistées (user_sessions)
+
+RBAC prêt (user / editor / admin)
+
+/api/auth/me = source de vérité front
+
+Soft delete compatible avec l’auth (users.deleted_at)
+
+6. UI / Layout — refonte sérieuse
+6.1 Header & navigation
+
+Suppression du hamburger inutile
+
+Navigation toujours visible (pills)
+
+Suppression des doublons login/register (centralisé dans UserInlineCard)
+
+Lang switch :
+
+composant cohérent (lang-chip)
+
+état actif lisible
+
+Theme toggle :
+
+corrigé → vrai bouton
+
+cursor pointer
+
+hover / focus / active OK
+
+6.2 Design system (main.css)
+
+Tokens couleur light/dark stabilisés
+
+Hiérarchie visuelle claire :
+
+surfaces
+
+cards
+
+badges
+
+pills
+
+Composants :
+
+.card, .card-header, .card-body, .card-footer
+
+.btn, .btn-primary, .btn-ghost, .btn-icon
+
+A11y :
+
+focus-ring
+
+skip-link
+
+Animations légères (transitions, hover)
+
+7. Landing page — niveau expert (SEO-ready)
+
+Hero clair + CTA différenciés (guest / authed)
+
+Valeur produit explicite
+
+FAQ structurée (SEO rich results friendly)
+
+JSON-LD WebSite
+
+Meta dynamiques i18n
+
+Canonical propre
+
+Préparation /explore (public)
+
+8. Contenu éditorial — décisions structurantes
+Franchise Les derniers léopards
+
+Un seul projet = la franchise
+
+Plusieurs books possibles :
+
+Tome 1 : Kongo Dibuidi / La Désolation
+
+Tome 2 : Kongo dia Mpa
+
+Tome 3 : Mama i Mama — La culture d’une reine
+
+Autres : La Confrontation, etc.
+
+Autres projets possibles
+
+Pensées & Essais
+
+Proverbes, maximes, abécédaires
+
+Jeu vidéo / cartes / lore
+➡️ Le modèle actuel supporte tout ça sans changement
+
+9. État actuel (résumé)
+✅ Ce qui est solide
+
+Modèle de données
+
+Sécurité
+
+API CRUD
+
+Soft delete partout où nécessaire
+
+Design system cohérent
+
+Layout stable
+
+Vision produit claire
+
+⚠️ Ce qui reste volontairement en attente
+
+CRUD Books (à venir)
+
+Vues Characters / Scenes
+
+Explore public
+
+Collaboration multi-utilisateurs
+
+Export / publication
+
+10. Prochaines étapes (ordre recommandé)
+
+CRUD Books
+
+ajout subtitle
+
+soft delete
+
+Pages Studio
+
+/studio/projects
+
+/studio/projects/:slug
+
+Vues Characters / Scenes
+
+branchées sur API existante
+
+Explore (lecture seule)
+
+Collaboration / rôles
+
+Exports (PDF / MD / JSON)
+
+Conclusion
+
+
+
+
+
+Journal de dev — 2026-02-06 (Sonekeno / Derniers léopards app)
+Objectif de la séance
+
+Stabiliser l’auth front (Nuxt) et remettre de l’ordre dans la structure des routes/pages “Studio / Projet”, afin que l’UX et les endpoints API soient cohérents et qu’on puisse reprendre le CRUD/édition (scènes, personnages, etc.) sans friction.
+
+Problèmes rencontrés
+
+Unknown route middleware: 'guest'
+
+Le router Nuxt indiquait “Valid middleware: .” (liste vide), donc aucun route middleware nommé n’était détecté.
+
+Contribue au blocage des pages /login et /register dès qu’on ajoutait definePageMeta({ middleware: 'guest' }).
+
+Erreur Pinia
+
+Crash type : getActivePinia() was called but there was no active Pinia
+
+Cause : tentative d’utiliser un store (useAuthStore()) trop tôt (au moment de l’évaluation/hoisting de definePageMeta quand on passait par composables/fonctions au mauvais endroit).
+
+Conclusion : éviter d’appeler les stores “hors runtime navigation” dans les méta.
+
+Doute sur server/middleware/auth.global.js
+
+Vérification : ce middleware est Nitro/server-only et ne concerne que /api/*. Il n’est pas responsable des erreurs de router Nuxt.
+
+Résolution / décisions techniques
+
+✅ Solution “propre” adoptée : enregistrement des middlewares de route via plugin
+
+Plutôt que de dépendre de l’auto-discovery app/middleware/* (qui ne remonte rien chez nous), on a créé un plugin qui enregistre :
+
+guest : redirige vers /workspace si déjà connecté
+
+auth : redirige vers /login si non connecté (+ redirect)
+
+Avantage : plus de “Unknown route middleware”, et on garde des pages propres via :
+
+definePageMeta({ middleware: 'auth' })
+
+definePageMeta({ middleware: 'guest' })
+
+✅ Normalisation des routes/pages
+
+Constat arborescence réelle : les pages projet sont maintenant sous :
+
+app/pages/projects/[slug]/characters
+
+app/pages/projects/[slug]/scenes
+
+app/pages/projects/[slug]/timeline
+
+app/pages/projects/[slug]/glossary
+
+Décision : assumer ce choix et aligner la navigation (au lieu de mélanger /studio/projects/... et /projects/...).
+
+✅ Correctifs de navigation à faire (ou déjà lancés)
+
+Dans la page liste des projets, remplacer les liens :
+
+/studio/projects/${slug} → /projects/${slug}
+
+Ajouter un hub projet : app/pages/projects/[slug]/index.vue
+
+Page “menu” vers Characters / Scenes / Timeline / Glossary (et Books si présent).
+
+Nettoyage structure : clarifier/supprimer doublons (ex: studios/ si c’est un reste test, glossary.vue si conflit avec dossier glossary/).
+
+État actuel (fin de séance)
+
+Auth front : fonctionnel grâce au plugin middleware (plus de blocage router).
+
+Routes projet : structure principale confirmée sous /projects/[slug]/....
+
+Prochaine étape : finaliser le “hub projet” + vérifier que chaque sous-page utilise bien route.params.slug pour appeler /api/projects/${slug}/....
+
+Perspectives / TODO pour demain
+
+Créer/valider app/pages/projects/[slug]/index.vue (hub) avec useLocalePath()
+
+Tiles vers : Scenes / Characters / Timeline / Glossary (+ Books si dispo)
+
+Mettre à jour la page liste projets (app/pages/projects/index.vue)
+
+Lien de chaque projet vers /projects/${slug}
+
+Audit des pages sous /projects/[slug]/...
+
+Vérifier “Back links”, useFetch → endpoints /api/projects/${slug}/...
+
+Ajouter systématiquement definePageMeta({ middleware: 'auth' }) sur les pages privées
+
+Nettoyage routes parasites
+
+Retirer/supprimer doublons : studios/ vs studio/, glossary.vue vs glossary/, etc.
+
+Reprise fonctionnelle
+
+Une fois la navigation stable : reprendre l’UX “écriture réelle” (Scenes editor), puis relation Scenes↔Characters, puis Timeline.
+
+Si tu veux, demain on démarre directement par :
+
+hub /projects/[slug] + correction des liens dans la liste projets, puis on test une boucle complète : login → projects → projet → scenes/characters.

@@ -1,0 +1,708 @@
+{
+  "app": {
+    "name": "Sonekeno",
+    "tagline": "Espaço de criação e organização",
+    "logoAlt": "Logótipo da aplicação",
+    "meta": {
+      "title": "{name} — Estúdio de Escrita",
+      "description": "Organize as suas personagens, cenas, cronologia e glossário num só lugar, para manter a consistência do início ao fim.",
+      "ogTitle": "{name} — Estúdio de Escrita",
+      "ogDescription": "Um espaço de trabalho claro para estruturar personagens, cenas, cronologia e o léxico do projeto.",
+      "ogImageAlt": "Pré-visualização da aplicação",
+      "keywords": "estúdio de escrita, organização, personagens, cenas, cronologia, glossário, worldbuilding",
+      "themeColorLight": "#FBF8F1",
+      "themeColorDark": "#0C0C10"
+    }
+  },
+
+  "a11y": {
+    "skipToContent": "Saltar para o conteúdo",
+    "mainNav": "Navegação principal"
+  },
+
+  "lang": {
+    "label": "Idioma",
+    "fr": "FR",
+    "en": "EN",
+    "pt": "PT"
+  },
+
+  "theme": {
+    "aria": "Tema: {mode}. {action}",
+    "modes": {
+      "system": "Sistema",
+      "dark": "Escuro",
+      "light": "Claro"
+    },
+    "toDark": "Mudar para modo escuro",
+    "toLight": "Mudar para modo claro",
+    "toSystem": "Usar definição do sistema"
+  },
+
+  "common": {
+    "loading": "A carregar…",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "deleteForever": "Eliminar Permanentemente",
+    "edit": "Editar",
+    "close": "Fechar",
+    "back": "Voltar",
+    "backHome": "Início",
+    "continue": "Continuar",
+    "search": "Pesquisar",
+    "filter": "Filtrar",
+    "clear": "Limpar",
+    "confirm": "Confirmar",
+    "deactivate": "Desativar",
+    "login": "Iniciar sessão",
+    "manage": "Gerir",
+    "backToList": "Voltar à lista",
+    "notFound": "Não encontrado",
+    "noData": "Sem dados",
+    "error": "Erro",
+    "create": "Criar",
+    "trashed": "Lixeira",
+    "restore": "Restaurar"
+  },
+
+  "characters": {
+    "listSubtitle": "Gerencie seus personagens",
+    "search": "Pesquisar",
+    "searchPlaceholder": "Nome ou slug...",
+    "showTrashed": "Mostrar lixeira",
+    "newCharacter": "Novo Personagem",
+    "createNew": "Criar Novo Personagem",
+    "name": "Nome",
+    "slug": "Slug",
+    "description": "Descrição",
+    "descPlaceholder": "Descrição curta...",
+    "noCharacters": "Nenhum personagem encontrado",
+    "createFirst": "Crie seu primeiro personagem",
+    "noDescription": "Sem descrição ainda",
+    "viewDetails": "Ver detalhes",
+    "detail": {
+      "canonProfile": "Perfil canónico",
+      "dramaticMarkers": "Marcos dramáticos",
+      "aliases": "Alcunhas",
+      "kinships": "Laços familiares",
+      "roleInStory": "Papel na narrativa",
+      "oneLiner": "Frase-guia",
+      "occupation": "Ocupação",
+      "personality": "Personalidade",
+      "strengths": "Forças",
+      "flaws": "Falhas",
+      "externalGoal": "Objetivo externo",
+      "internalGoal": "Objetivo interno",
+      "fears": "Medos",
+      "desire": "Desejo",
+      "fear": "Medo",
+      "mask": "Máscara",
+      "weapon": "Arma",
+      "rupture": "Ponto de rutura",
+      "contradiction": "Contradição"
+    }
+  },
+
+  "dashboard": {
+    "welcome": "Bem-vindo, {name}",
+    "projects": "projeto{s}",
+    "newProject": "Novo projeto",
+    "subtitle": "Centraliza todos os módulos de criação e gestão."
+  },
+  "profile": {
+    "avatarAlt": "Avatar de {name}",
+    "title": "Definições do Perfil",
+    "subtitle": "Gerencie sua conta e preferências",
+    "displayName": "Nome de Exibição",
+    "email": "Endereço de E-mail",
+    "firstName": "Primeiro Nome",
+    "lastName": "Sobrenome",
+    "bio": "Biografia",
+    "website": "Site",
+    "locale": "Idioma",
+    "timezone": "Fuso Horário",
+    "verified": "E-mail verificado",
+    "unverified": "E-mail não verificado",
+    "editProfile": "Editar Perfil",
+    "accountInfo": "Informações da Conta",
+    "accountType": "Tipo de Conta",
+    "role": "Função",
+    "organization": "Organização",
+    "profession": "Profissão",
+    "memberSince": "Membro Desde",
+    "dangerZone": "Zona de Perigo",
+    "softDelete": "Desativar Conta",
+    "softDeleteDesc": "Desative sua conta temporariamente. Você pode reativá-la fazendo login novamente.",
+    "hardDelete": "Eliminar Conta Permanentemente",
+    "hardDeleteDesc": "Elimine permanentemente sua conta e todos os dados associados. Esta ação não pode ser desfeita.",
+    "confirmSoftDelete": "Desativar Conta?",
+    "softDeleteConfirmMsg": "Sua conta será desativada. Você pode reativá-la fazendo login novamente.",
+    "confirmHardDelete": "Eliminar Conta Permanentemente?",
+    "hardDeleteConfirmMsg": "Isso eliminará permanentemente sua conta e todos os dados associados. Esta ação não pode ser desfeita.",
+    "noUser": "Você precisa estar conectado para ver seu perfil.",
+    "deleteForever": "Eliminar Permanentemente"
+  },
+  "nav": {
+    "aria": "Navegação principal",
+    "home": "Início",
+    "dashboard": "Painel",
+    "studio": "Estúdio",
+    "guide": "Guia",
+    "characters": "Personagens",
+    "scenes": "Cenas",
+    "timeline": "Cronologia",
+    "glossary": "Glossário",
+    "tags": "Etiquetas",
+    "profile": "Perfil",
+    "settings": "Definições",
+    "login": "Iniciar sessão",
+    "register": "Criar conta",
+    "logout": "Terminar sessão"
+  },
+
+  "breadcrumb": {
+    "aria": "Navegação estrutural",
+    "current": "Detalhes"
+  },
+
+  "studio": {
+    "breadcrumbs": {
+      "projects": "Projetos"
+    },
+    "workspaceNav": {
+      "aria": "Navegação do espaço de estúdio privado",
+      "kicker": "Espaço de produção",
+      "lead": "Alterne rapidamente entre o painel, os projetos e as tarefas, ou volte ao guia público.",
+      "dashboard": "Início do estúdio",
+      "projects": "Todos os projetos",
+      "guide": "Guia público"
+    },
+    "project": {
+      "title": "Projeto",
+      "narrativeSpaces": "Espaços narrativos",
+      "narrativeSpacesHint": "Veja rapidamente os elementos já estruturados neste projeto.",
+      "narrativeSpacesLoading": "A carregar os espaços narrativos…",
+      "narrativeSpaceAria": "Abrir {label}: {count} elemento(s). {hint}",
+      "backToProjects": "Voltar aos projetos",
+      "slugImmutable": "O slug não pode ser alterado:",
+      "readOnly": "Só de leitura: pode consultar esta saga, mas não a pode modificar.",
+      "deleteConfirm": "Eliminar este projeto?",
+      "defaultTitle": "Título (predefinido)",
+      "status": "Estado",
+      "englishTitle": "Título em inglês",
+      "portugueseTitle": "Título em português",
+      "logline": "Frase-guia",
+      "pitch": "Apresentação",
+      "books": "Livros",
+      "booksHint": "Partes e capítulos.",
+      "charactersHint": "Arcos e relações.",
+      "scenesHint": "Escrever e estruturar.",
+      "timelineHint": "Cronologia.",
+      "glossary": "Glossário",
+      "glossaryHint": "Termos e vocabulário."
+    },
+    "scenes": {
+      "backToProject": "Voltar ao projeto",
+      "subtitle": "Cenas do projeto (CRUD e lixeira).",
+      "deleteConfirm": "Eliminar a cena “{title}”?",
+      "searchPlaceholder": "título / slug / resumo…",
+      "filterByChapter": "Filtrar por capítulo",
+      "all": "Todas",
+      "newSceneChapter": "Nova cena: capítulo",
+      "select": "Selecionar…",
+      "number": "N.º da cena",
+      "title": "Título",
+      "titlePlaceholder": "ex. Desolação de Mbuila",
+      "slugOptional": "Slug (opcional)",
+      "summary": "Resumo",
+      "summaryPlaceholder": "Resumo (opcional)",
+      "count": "{count} cena(s)"
+    },
+    "timeline": {
+      "backToProject": "Voltar ao projeto", "subtitle": "Eventos-chave e datas.", "untitled": "Evento {id}", "deleteConfirm": "Eliminar o evento “{title}”?", "searchPlaceholder": "título / slug / descrição…", "title": "Título", "startDate": "Data de início", "endDate": "Data de fim", "slugOptional": "Slug (opcional)", "count": "{count} evento(s)"
+    }
+  },
+
+  "seo": {
+    "home": {
+      "title": "{app} — Estúdio de escrita",
+      "description": "Centralize personagens, cenas, cronologia e glossário num só sítio para manter a coerência."
+    },
+    "explore": {
+      "index": {
+        "title": "Sonekeno — Explorar",
+        "description": "Descobre escrita, revisão, adaptações, estrutura, cronologia, acesso e fluxo de trabalho."
+      },
+      "workflow": {
+        "title": "Sonekeno — Fluxo de trabalho",
+        "description": "Criar → estruturar → publicar/partilhar: uma abordagem simples e pronta para produção."
+      },
+      "access": {
+        "title": "Sonekeno — Acesso e papéis",
+        "description": "Proteger um universo narrativo: contas, permissões, papéis e colaboração."
+      },
+      "structuring": {
+        "title": "Sonekeno — Estruturação",
+        "description": "Organizar um universo: projeto, entidades, ligações e coerência."
+      },
+      "timeline": {
+        "title": "Sonekeno — Cronologia",
+        "description": "Gerir o tempo: eventos, períodos, arcos, versões e revisões."
+      },
+      "characters": {
+        "title": "Sonekeno — Personagens",
+        "description": "Fichas, relações, papéis, narradores: estabilizar o cânone."
+      },
+      "scenesPage": {
+        "title": "Sonekeno — Cenas",
+        "description": "Estruturar cenas: objectivos, locais, tempo, ligações ao cânone, versões."
+      },
+      "glossary": {
+        "title": "Sonekeno — Glossário",
+        "description": "Termos, definições, notas de cânone, variantes e traduções."
+      }
+    }
+  },
+
+  "explore": {
+    "sectionNav": {
+      "aria": "Índice do guia Sonekeno",
+      "kicker": "Mapa do guia",
+      "lead": "Todas as páginas explicativas (saga, livros, papéis…) estão agrupadas aqui. Use como ordem de leitura.",
+      "overviewCta": "Visão geral do guia",
+      "footerHint": "A escrita privada (projetos, livros, capítulos) fica no Estúdio depois de iniciar sessão.",
+      "openStudio": "Abrir o Estúdio",
+      "groups": {
+        "start": "Primeiros passos",
+        "roles": "Papéis e fluxos",
+        "architecture": "Livros, saga e acesso",
+        "universe": "Módulos demo · universo narrativo"
+      },
+      "links": {
+        "about": "Projeto · visão",
+        "workflow": "Percurso do criador",
+        "features": "Funcionalidades",
+        "pricing": "Ofertas · preços",
+        "writing": "Escrita",
+        "editors": "Revisão e entregas",
+        "studio": "Estúdios e adaptações",
+        "creators": "Criadores e media",
+        "structuring": "Estruturação (livros / tomos)",
+        "access": "Segurança e acesso"
+      },
+      "segments": {
+        "about": "Apresentação",
+        "access": "Acesso e segurança",
+        "characters": "Personagens (demo)",
+        "creators": "Criadores",
+        "editors": "Edição",
+        "features": "Funcionalidades",
+        "glossary": "Glossário (demo)",
+        "pricing": "Preços",
+        "scenes": "Cenas (demo)",
+        "structuring": "Estruturação",
+        "timeline": "Cronologia (demo)",
+        "workflow": "Percurso do criador",
+        "writing": "Escrita",
+        "studio": "Estúdios (guia)"
+      }
+    },
+    "crossLinks": {
+      "title": "Ver também",
+      "timelineLabel": "Cronologia",
+      "scenesLabel": "Cenas",
+      "structuringLabel": "Estruturação",
+      "workflowLabel": "Percurso do criador",
+      "fromStructuring": {
+        "timelineHint": "Datas, arcos e versões: o passo seguinte depois dos tomos.",
+        "scenesHint": "Dividir a narrativa em blocos quando a espinha dorsal estiver definida."
+      },
+      "fromTimeline": {
+        "structuringHint": "Ligar o tempo longo a livros, partes e capítulos.",
+        "workflowHint": "Voltar ao percurso global antes de abrir o Estúdio."
+      }
+    },
+    "structuring": {
+      "hero": {
+        "badge": "Estruturação",
+        "title": "Um eixo legível antes de escrever",
+        "lead": "Projecto, entidades e ligações: define cedo o alicerce para evitar contradições quando o universo cresce.",
+        "ctaWorkflow": "Ver percurso do criador"
+      },
+      "pillars": {
+        "project": {
+          "badge": "Projecto",
+          "title": "Contentor claro",
+          "desc": "Título, intenção e forma mínima antes do texto — sabes qual mundo constróis."
+        },
+        "entities": {
+          "badge": "Entidades",
+          "title": "O que tem de existir no mundo",
+          "desc": "Personagens, locais, objectos, regras e notas: tudo ficando encontrável."
+        },
+        "links": {
+          "badge": "Ligações",
+          "title": "Relações explícitas",
+          "desc": "Dependências documentadas: cronologia, cenas e reescrita mantêm alinhamento."
+        }
+      },
+      "outputs": {
+        "title": "O que ganhas",
+        "subtitle": "Uma base estável para escrever, reescrever e colaborar.",
+        "badge": "Resultado",
+        "one": {
+          "kicker": "Clareza",
+          "title": "Um mapa legível",
+          "desc": "Vês a arquitectura sem reler mil notas."
+        },
+        "two": {
+          "kicker": "Redacção",
+          "title": "Menos fugas ao deus-dará",
+          "desc": "Com estrutura primeiro, as incoerências aparecem mais cedo."
+        },
+        "three": {
+          "kicker": "Produção",
+          "title": "Pronto para adaptar",
+          "desc": "Parceiros percebem mais rápido o universo recebido."
+        }
+      },
+      "bottom": {
+        "badge": "Passo seguinte",
+        "title": "Ligar estrutura ao tempo",
+        "desc": "Tomos ou módulos precisam de datas e arcos — a cronologia ancora todos na mesma grelha.",
+        "ctaTimeline": "Ir à cronologia"
+      }
+    }
+  },
+
+  "auth": {
+    "login": "Iniciar sessão",
+    "register": "Criar conta",
+
+    "email": "Email",
+    "password": "Palavra-passe",
+    "passwordConfirm": "Confirmar palavra-passe",
+    "newPassword": "Nova palavra-passe",
+    "currentPassword": "Palavra-passe atual",
+
+    "loginTitle": "Iniciar sessão",
+    "registerTitle": "Criar uma conta",
+    "forgotTitle": "Esqueci-me da palavra-passe",
+    "resetTitle": "Repor palavra-passe",
+    "verifyTitle": "Verificação de email",
+
+    "loginCta": "Entrar",
+    "registerCta": "Criar conta",
+    "forgotCta": "Enviar link",
+    "resetCta": "Atualizar palavra-passe",
+
+    "forgotLink": "Esqueceu-se da palavra-passe?",
+    "noAccount": "Ainda não tem conta?",
+    "haveAccount": "Já tem conta?",
+
+    "studioAccess": {
+      "loginBannerTitle": "Início de sessão necessário",
+      "loginBannerText": "O estúdio (personagens, cenas, etc.) só está disponível após iniciar sessão com uma conta autorizada neste projeto."
+    },
+
+    "studioAccess": {
+      "loginBannerTitle": "É necessário iniciar sessão",
+      "loginBannerText": "O estúdio (personagens, cenas, etc.) só está disponível após iniciar sessão com uma conta autorizada neste projeto."
+    },
+
+    "verify": {
+      "sent": "Foi enviado um email de confirmação.",
+      "success": "Email confirmado. Pode iniciar sessão.",
+      "invalid": "Link inválido ou expirado."
+    },
+
+    "reset": {
+      "sent": "Se o endereço existir, foi enviado um email de reposição.",
+      "success": "Palavra-passe atualizada. Pode iniciar sessão.",
+      "invalid": "Link inválido ou expirado."
+    }
+  },
+
+  "forms": {
+    "required": "Este campo é obrigatório.",
+    "invalidEmail": "Endereço de email inválido.",
+    "minChars": "Mínimo de {n} caracteres.",
+    "passwordMismatch": "As palavras-passe não coincidem."
+  },
+
+  "accessDenied": {
+    "forbidden": {
+      "title": "Acesso reservado ao estúdio",
+      "description": "As personagens e as cenas só são visíveis para o dono do projeto (ou um administrador). Se acha que isto é um erro, inicie sessão com a conta correta ou contacte a equipa."
+    },
+    "generic": {
+      "title": "Conteúdo indisponível",
+      "description": "Esta página não está disponível com a sua conta."
+    },
+    "home": "Início",
+    "openStudio": "Abrir o estúdio",
+    "note": "O site público não expõe o trabalho em curso: utilize o estúdio após iniciar sessão."
+  },
+
+  "errors": {
+    "generic": "Ocorreu um erro.",
+    "unauthorized": "Acesso não autorizado.",
+    "forbidden": "Acesso proibido.",
+    "notFound": "Recurso não encontrado.",
+    "validation": "Dados inválidos.",
+    "network": "Erro de rede. Tente novamente."
+  },
+
+  "pagination": {
+    "ariaLabel": "Paginação",
+    "summaryOne": "Elemento {start}–{end} de {total}",
+    "summaryMany": "Elementos {start}–{end} de {total}",
+    "prev": "Página anterior",
+    "next": "Página seguinte",
+    "gotoLabel": "Ir para a página",
+    "gotoAria": "Número da página (1 a {totalPages})",
+    "gotoTotal": "de {totalPages}"
+  },
+
+  "pages": {
+    "comingSoon": "Esta página pública ainda está resumida. Inicie sessão e use o Estúdio para editar projetos.",
+    "glossary": {
+      "title": "Glossário",
+      "subtitle": "Ponto de entrada público para o léxico narrativo.",
+      "public": {
+        "lead": "Esta página apresenta o glossário no site público. O guia completo e os dados do projeto estão noutros sítios.",
+        "b1": "O léxico completo edita-se no Estúdio, ligado aos seus projetos.",
+        "b2": "O guia público explica o método: termos, cânone, variantes e vínculos com a narrativa.",
+        "b3": "Entradas partilhadas podem complementar esta vista ao longo das versões.",
+        "ctaGuide": "Guia do glossário",
+        "ctaStructuring": "Estruturação (guia)",
+        "ctaStudio": "Abrir o Estúdio",
+        "ctaProjects": "Os meus projetos",
+        "studioHint": "Inicie sessão para criar ou editar entradas do seu universo."
+      },
+      "meta": {
+        "title": "{name} — Glossário",
+        "description": "Apresentação do glossário narrativo e acesso ao guia Sonekeno.",
+        "ogTitle": "{name} — Glossário",
+        "ogDescription": "Léxico, coerência e ligações à estruturação do universo."
+      }
+    },
+    "scenes": {
+      "title": "Cenas",
+      "subtitle": "Entrada pública para a estruturação de cenas.",
+      "public": {
+        "lead": "Esta página situa o módulo Cenas. O elenco e listas detalhadas ficam nos projetos.",
+        "b1": "Objectivos, locais, tempo e ligações ao cânone: uma cena torna-se um bloco estável e revisável.",
+        "b2": "O guia público detalha elenco, versões e exports possíveis.",
+        "b3": "O Estúdio liga cenas, personagens e cronologia num mesmo eixo.",
+        "ctaGuide": "Guia de cenas",
+        "ctaTimeline": "Cronologia (guia)",
+        "ctaStudio": "Abrir o Estúdio",
+        "ctaProjects": "Os meus projetos",
+        "studioHint": "Após iniciar sessão, edite cenas no contexto de um projeto."
+      },
+      "meta": {
+        "title": "{name} — Cenas",
+        "description": "Estrutura de cenas: intenções, lugares, cânone e acesso ao Estúdio.",
+        "ogTitle": "{name} — Cenas",
+        "ogDescription": "Visão do módulo Cenas e ligação ao guia Sonekeno."
+      }
+    }
+  },
+
+  "home": {
+    "hero": {
+      "kicker": "Estúdio de Escrita",
+      "title": "Um espaço claro para estruturar o seu universo",
+      "subtitle": "Centralize personagens, cenas, cronologia e glossário para manter a continuidade sólida e encontrar informação em segundos.",
+      "ctaPrimary": "Os meus projetos",
+      "ctaSecondary": "Guia público (demo)"
+    },
+
+    "tiles": {
+      "characters": {
+        "label": "Personagens",
+        "title": "Dossiês",
+        "desc": "Perfil, arcos, relações"
+      },
+      "scenes": {
+        "label": "Cenas",
+        "title": "Elenco",
+        "desc": "POV, presença, menções"
+      },
+      "timeline": {
+        "label": "Cronologia",
+        "title": "Marcos",
+        "desc": "Eventos + etiquetas"
+      },
+      "glossary": {
+        "label": "Glossário",
+        "title": "Léxico",
+        "desc": "Termos, regras, notas"
+      }
+    },
+
+    "modules": {
+      "characters": {
+        "badge": "Personagens",
+        "title": "Dossiês estruturados",
+        "desc": "Logline, segredos, objetos, relações, estados."
+      },
+      "scenes": {
+        "badge": "Cenas",
+        "title": "Estrutura e elenco",
+        "desc": "Organização por capítulos, ligações cena–personagem."
+      },
+      "timeline": {
+        "badge": "Cronologia",
+        "title": "Eventos",
+        "desc": "Datas, etiquetas e ligações às cenas."
+      },
+      "glossary": {
+        "badge": "Glossário",
+        "title": "Léxico do projeto",
+        "desc": "Vocabulário, ritos, consistência terminológica."
+      }
+    },
+
+    "trust": {
+      "text": "Pensada para se manter rápida, legível e fiável à medida que o projeto cresce.",
+      "cta": "Abrir o estúdio"
+    }
+  },
+
+  "domain": {
+    "project": {
+      "singular": "Projeto",
+      "plural": "Projetos"
+    },
+    "character": {
+      "singular": "Personagem",
+      "plural": "Personagens",
+      "create": "Criar personagem",
+      "edit": "Editar personagem",
+      "profile": "Perfil",
+      "clans": "Clãs",
+      "kinships": "Relações",
+      "relations": "Relações",
+      "name": "Nome",
+      "surname": "Sobrenome",
+      "age": "Idade",
+      "birthplace": "Local de nascimento",
+      "role": "Função",
+      "description": "Descrição",
+      "personality": "Personalidade",
+      "background": "Histórico",
+      "motivations": "Motivações",
+      "conflicts": "Conflitos",
+      "empty": "Nenhum personagem encontrado para este projeto",
+      "roles": {
+        "pov": "Ponto de vista",
+        "present": "Presente",
+        "mentioned": "Mencionado"
+      }
+    },
+    "scene": {
+      "singular": "Cena",
+      "plural": "Cenas",
+      "create": "Criar cena",
+      "edit": "Editar cena",
+      "all": "Todas as cenas",
+      "label": "Cena",
+      "pov": "Ponto de vista",
+      "povCharacter": "Ponto de vista",
+      "description": "Descrição",
+      "objective": "Objetivo",
+      "conflict": "Conflito",
+      "outcome": "Desfecho",
+      "notes": "Notas",
+      "empty": "Nenhuma cena encontrada para este projeto"
+    },
+    "timeline": {
+      "singular": "Evento",
+      "plural": "Cronologia",
+      "date": "Data",
+      "tags": "Etiquetas"    },
+    "todo": {
+      "singular": "Tarefa",
+      "plural": "Tarefas",
+      "create": "Criar tarefa",
+      "edit": "Editar tarefa",
+      "title": "Título",
+      "description": "Descrição",
+      "priority": "Prioridade",
+      "status": "Estado",
+      "dueDate": "Data de vencimento",
+      "completed": "Concluído",
+      "pending": "Pendente",
+      "inProgress": "Em andamento",
+      "high": "Alta",
+      "medium": "Média",
+      "low": "Baixa",
+      "showCompleted": "Mostrar concluídas",
+      "all": "Todas as tarefas",
+      "empty": "Nenhuma tarefa encontrada",
+      "complete": "Marcar como concluída",
+      "incomplete": "Marcar como pendente",
+      "projectTodos": "Tarefas do projeto",
+      "myTasks": "Minhas tarefas"    }
+  },
+
+  "footer": {
+    "rights": "© {year} — {name}",
+    "colLegal": "Jurídico",
+    "colResources": "Recursos",
+    "colSocial": "Redes",
+    "links": {
+      "legalNotice": "Menções legais",
+      "terms": "Termos de uso",
+      "privacy": "Privacidade",
+      "contact": "Contacto",
+      "docs": "Documentação",
+      "services": "Serviços e API",
+      "github": "GitHub",
+      "twitter": "Twitter"
+    },
+    "tags": {
+      "mobile": "Mobile-first",
+      "multilang": "Multilíngue",
+      "offline": "Offline",
+      "search": "Pesquisa"
+    }
+  },
+  "emails": {
+    "common": {
+      "greeting": "Olá,",
+      "ignore": "Se não solicitou este pedido, pode ignorar esta mensagem com segurança.",
+      "closing": "Com os melhores cumprimentos,",
+      "signature": "Les derniers léopards"
+    },
+    "verify": {
+      "subject": "Por favor, confirme o seu endereço de email — Les derniers léopards",
+      "intro": "Por favor, confirme o seu endereço de email clicando na ligação abaixo:"
+    },
+    "reset": {
+      "subject": "Redefinição da sua palavra-passe — Les derniers léopards",
+      "intro": "Para redefinir a sua palavra-passe, clique na ligação abaixo:"
+    }
+  },
+   "userInline": {
+    "guestLabel": "Visitante",
+    "guestHelper": "Inicie sessão para aceder ao seu espaço.",
+    "fallbackUser": "Utilizador",
+    "dashboard": "Painel",
+    "logout": "Terminar sessão",
+    "login": "Iniciar sessão",
+    "register": "Criar conta",
+    "todayLabel": "Hoje: {date}",
+    "status": { "online": "Ligado", "offline": "Desligado" },
+    "role": {
+      "standard": "Conta padrão",
+      "admin": "Administrador",
+      "editor": "Editor",
+      "moderador": "Moderador",
+      "generic": "Utilizador"
+    }
+  }
+}

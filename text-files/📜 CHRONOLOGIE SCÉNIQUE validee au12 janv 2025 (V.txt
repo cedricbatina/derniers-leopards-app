@@ -1,0 +1,268 @@
+RECTIFICATIF FOUNDER DU 22 OCTOBRE 2026 — EN-TÊTE DE CONSULTATION
+
+CE DOCUMENT EST UNE ARCHIVE HISTORIQUE « VALIDÉE AU 12 JANVIER 2025 ». SES DATES ET NOMS PROPRES NE SONT PLUS AUTOMATIQUEMENT LE CANON COURANT.
+
+- Festivités de Mfuti : Kinuani 17 ans, Mutinu 15 ans ; mariage DEUX ANS APRÈS : Kinuani 19 ans, Mutinu 17 ans. Les anciens millésimes « 1638 rencontre » et « 1641 mariage » doivent être réconciliés, pas maintenus tous deux par défaut.
+- Le maître du couvent s'appelle désormais **Ne Mawungu** ; « Ta Mukono » est une ancienne appellation du PERSONNAGE, et le couvent lui-même doit recevoir/retrouver son nom propre.
+- Environ 1 an après Mfuti, Mawungu quitte le couvent après sa défaite institutionnelle ; environ 2 à 3 mois plus tard, Ne Nzongo rappelle Kinuani et ses cousins, sans diplôme achevé. D'autres élèves, dont Kimbembe et Kiesa kia Bikuta, quittent l'institution.
+- Ne Mawungu meurt après son retrait ; sa mort AVANT OU APRÈS le mariage reste NON DÉCIDÉE. Lors de ses funérailles, la fumée d'insignes et d'objets brûlés et la dispersion de savoirs chez les marchands bouleversent Kinuani.
+- Au matin du retour à Kuimba, Ne Nzongo balaie longuement sa concession et utilise parfois le balai comme bâton martial.
+- **UN SEUL BANQUET À MFUTI**, à la fin des festivités, chez Mama Tusikila. L'ancienne réception du premier jour est SUPPRIMÉE.
+
+Source canon de contrôle : `text-files/RECTIFICATIFS-FOUNDER-KONGO-DIBUIDI-2026-10-11.md` §G–H et `text-files/LES DERNIERS LÉOPARDS — Chronologie.txt`.
+Ces annotations ne valent PAS migration MySQL ni réaffectation de scènes/tomes.
+
+================ FIN RECTIFICATIF ================
+
+📜 CHRONOLOGIE SCÉNIQUE COMPLÈTE (VERSION RÉVISÉE)
+🌀 PROLOGUE — 1702 : MBANZA KONGO, MBONGI DE MÉMOIRE
+
+Lieu : Mbanza Kongo
+Personnages : Kimpa Vita, Mutinu, mapasa (Muanda & Mpasi), Baleketa & Kialungu, anciens
+➡ Kimpa Vita et les mampuya maa Kongo s’installent pour guérir et rebâtir Mbanza Kongo.
+➡ La rumeur atteint Mutinu, qui s’y rend.
+➡ Réception d’honneur de Mutinu et de sa cour.
+➡ Un nzonzi hôte ouvre le mbongi, présente les personnalités.
+
+🏛️ PARTIE I — STRUCTURES SOCIALES & SAVOIRS
+1) Kuimba avant 1638
+
+Lieu : Kuimba
+Pers. : Conseil des anciens, Nzongo, Ta Matayi
+➡ Présentation de Kuimba structuré, hiérarchie sociale, rites traditionnels.
+
+2) Couvent d’élite — Ta Mukono
+
+Avant 1638
+Lieu : Territoire du couvent (hors Kuimba)
+Pers. : Kinuani, Ta Mukono, milongoki
+➡ Kinuani suit une formation d’élite :
+
+arts martiaux
+
+tir & combat rapproché
+
+langues & diplomatie
+
+natikongo (formes géométriques / symbolisme)
+
+cosmogonie & astronomie kongo
+
+sciences du bukongo (corps humain/animal)
+
+forge
+
+techniques de pièges d’élite
+
+médiation
+
+3) Autres couvents
+
+Lieu : Autour du Kongo
+➡ Espaces spécialisés pour sciences sociales, sciences féminines, etc.
+
+4) Conflit autour de Mikembi (Avant 1640)
+
+Pers. : Nzongo, Ndebeka, Mabanza, Fila, Mikembi, Ta Mberi
+➡ Nzongo envoie Mabanza et Fila chez Ta Mberi pour réparation d’erreurs.
+➡ Ndebeka séduit Mikembi, qui croit que Mabanza l’a trahie ; elle cède à Ndebeka et devient enceinte.
+➡ Mabanza revient trop tard pour empêcher cette union.
+➡ Scène d’humiliation de Mabanza par Nzongo au chantier des étangs (avant l’envoi chez Ta Mberi et avant le mariage entre Ndebeka & Mikembi).
+
+🛍️ PARTIE II — DEMI-RENCONTRES
+5) 1638 — Jour de Mpika
+
+Lieu : Marché Mpika
+Pers. : Mutinu, Kinuani, Maa Tusikila, Ta Ndala, Ta Mualu
+➡ Mutinu entre en scène pour la première fois.
+➡ Kinuani y est avec les milongoki.
+➡ Mutinu accompagne Kinuani chez sa mère, Maa Tusikila.
+
+6) Chez Maa Tusikila
+
+Lieu : Concession de Tusikila
+➡ Introduction de Kinuani à Tusikila.
+➡ Maa Tusikila influence les négociations de dot auprès de Ta Mualu.
+
+7) Retour de Ta Ndala
+
+Lieu : Concession familiale
+➡ Ta Ndala rentre normalement de voyage.
+➡ Il soutient les démarches sociales en coulisses, notamment auprès de Ta Mualu — l’opportunité sociale / économique l’intéresse.
+
+🏛️ PARTIE III — PRÉPARATION AU LONGO
+8) Négociations & apprentissages domestiques
+
+Lieu : Chez la famille de Mutinu
+➡ Mutinu approfondit ses savoirs domestiques selon sa lignée maternelle.
+
+9) 1640 — Retour de Kinuani à Kuimba
+
+Lieu : Kuimba
+➡ Kinuani revient au pays.
+➡ Ses oncles lui transmettent :
+
+comportement vis-à-vis de sa future épouse
+
+devoirs d’un mari et d’un père selon le bukongo
+
+💍 PARTIE IV — L’ALLIANCE
+10) 1641 — Longo (mariage)
+
+Lieu : Maison paternelle & maternelle de Mutinu
+Pers. : Mutinu, Kinuani, Tusikila, Ta Ndala, Ta Mualu, anciens
+➡ Cérémonies sociales en deux temps :
+
+chez le père de Mutinu,
+
+chez la mère de Mutinu.
+
+👶 PARTIE V — ENFANTS & INITIATION
+11) 1642 — Naissance de Nkodia
+
+➡ 1er enfant de Mutinu & Kinuani.
+
+12) 1643 — Naissance des mapasa
+
+Lieu : Kuimba
+➡ Naissance difficile des jumeaux mapasa : Muanda & Mpasi.
+➡ Initiation de Mutinu commence pendant les derniers jours de grossesse auprès des femmes doyennes du bukongo.
+
+13) 1644–1648 — Initiation prolongée
+
+Lieu : Kuimba/Mayombe
+➡ Mutinu devient Maa Ngudi (mère de jumeaux).
+➡ L’initiation continue jusqu’à l’exil.
+
+14) 1646 — Naissance de Lunungu
+
+Lieu : Mayombe
+➡ 4e enfant.
+
+⚔️ PARTIE VI — CRISE & EXIL
+15) 1647 — Attaque des Léopards
+
+Lieu : Frontières de Kuimba
+➡ Attaque extérieure — assaillants pris dans les pièges traditionnels.
+
+16) 1648 — Assassinat de Nganga Mungua
+
+➡ Tensions interne.
+
+17) 1648 — Exil au Mayombe
+
+➡ Kinuani & Mutinu s’exilent ensemble.
+
+🏝️ PARTIE VII — EXIL AU MAYOMBE
+18) 1648–1650 — Vie au Mayombe
+
+Pers. : Kinuani, Mutinu
+➡ Kinuani :
+
+entraîne des jeunes au combat
+
+rend justice comme juge
+➡ Mutinu :
+
+poursuit son initiation féminine
+
+19) 1649–1650 — Empoisonnement mineur
+
+➡ Tentative d’empoisonnement sur Kinuani.
+➡ Mutinu impose des règles alimentaires strictes :
+
+repas par Mutinu
+
+sinon par Lufuandi
+
+sinon par Mandangi (soldat-cuisinier incorruptible)
+(selon menu prescrit).
+
+⛔ PARTIE VIII — MORT DE NZONGO
+20) 1649–1650 — Nzongo malade & mort
+
+➡ Nzongo devient aveugle puis meurt dans la nuit avant l’aube.
+
+21) 45ᵉ jour — Poignardé
+
+Lieu : Kuimba
+Pers. : Kinuani, Ndebeka, Nzungani, Mutinu
+➡ Kinuani est poignardé par le sbire de Ndebeka.
+➡ Nzungani intervient.
+➡ Messagers envoyés à Mutinu.
+➡ Mutinu soigne Kinuani.
+➡ Réseau mabembe réactivé (espionnage).
+➡ Ndebeka est exilé vers Niarangongo.
+
+🏛️ PARTIE IX — POLITIQUE & MISSIONS
+22) 1650–1651 — Route vers Mbanza Kongo
+
+➡ Kinuani & Mutinu partent pour Mbanza Kongo.
+
+23) 1651–1656 — Service administratif
+
+Lieu : Mbanza Kongo
+Pers. : Kinuani, Mutinu, Prince Vita Kanga, Roi Garcia II
+➡ Kinuani sert comme conseiller / ambassadeur administratif au service du prince Vita Kanga et du roi Garcia II.
+➡ Il n’est pas chef de Kuimba ni général (Mbuta Makesa) à ce stade.
+
+🏙️ PARTIE X — RETOUR & INTRONISATION
+24) 1656 — Retour à Kuimba
+
+➡ Miakubuku demande à Kinuani de revenir tenir le pays.
+➡ Le prince Vita Kanga et le roi Garcia II fournissent à Kinuani :
+
+juges
+
+soldats
+
+tradipraticiens
+➡ Mais ni le prince ni le roi ne l’accompagnent physiquement.
+➡ Kinuani revient avec ces hommes, devant les anciens et les familles.
+➡ Il est intronisé Chef de Kuimba.
+
+25) 1656–1665 — Gouvernance
+
+➡ Kuimba prospère sous sa gouvernance.
+
+⚔️ PARTIE XI — MBUILA (FIN TRAGIQUE)
+26) 29 octobre 1665 — Sabotages internes
+
+➡ Trahisons internes sabotent les communications.
+➡ Kinuani (Mbuta Makesa) attend dans la forêt/savane — pas de signal.
+➡ Vita Kanga est décapité.
+➡ Kinkole s’abat sur le Kongo.
+➡ Mbanza Kongo est incendié.
+
+27) 30 octobre 1665 — Bataille de Mbuila
+
+➡ Kinuani dit :
+
+“Vivre à genoux ou mourir debout — j’ai fait mon choix.”
+➡ Avec ~100 volontaires il attaque — il meurt avant midi.
+
+💀 PARTIE XII — DÉSOLUTION & RÉSISTANCE
+28) 1665–1702 — Désolation
+
+➡ Déportations, persécutions, villages détruits.
+
+29) 1665–1702 — Résistance en secret
+
+➡ Mutinu, mapasa, disciples transmettent le bukongo.
+
+🪔 ÉPILOGUE — 1702
+30) Mbongi final
+
+➡ Retour narratif au mbongi de mémoire.
+
+📌 RÉCAP DES ENFANTS
+
+➡ 1642 — Nkodia
+➡ 1643 — Mapasa (Muanda & Mpasi)
+➡ 1648 — Lunungu
+
+🧠 REPÈRES (sans interprétation)
+
+🔹 Jour de Mpika
+🔹 45e jour
+🔹 Saisons kikongo : Ngonda, Ntualani, Ndolo, Zintuala
