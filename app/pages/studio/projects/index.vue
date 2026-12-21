@@ -156,7 +156,7 @@ watch([q, statusFilter, trashed], () => {
             <Icon name="mdi:checkbox-marked-outline" aria-hidden="true" />
             {{ $t('domain.todo.myTasks') }}
           </NuxtLink>
-          <button class="btn btn-primary focus-ring gap-2" @click="showCreate = !showCreate">
+          <button class="btn btn-primary focus-ring gap-2" type="button" :aria-expanded="showCreate ? 'true' : 'false'" aria-controls="create-project-panel" @click="showCreate = !showCreate">
             <Icon :name="showCreate ? 'mdi:close' : 'mdi:plus'" aria-hidden="true" />
             {{ showCreate ? 'Fermer' : 'Nouveau projet' }}
           </button>
@@ -208,10 +208,10 @@ watch([q, statusFilter, trashed], () => {
     <div class="card">
       <div class="card-body grid gap-4 md:grid-cols-6">
         <div class="md:col-span-3">
-          <label class="text-xs font-medium text-muted mb-1.5 block">Recherche</label>
+          <label for="project-search" class="text-xs font-medium text-muted mb-1.5 block">Recherche</label>
           <div class="relative">
             <Icon name="mdi:magnify" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true" />
-            <input v-model="q" class="input w-full pl-10" placeholder="Titre, slug…" />
+            <input id="project-search" v-model="q" class="input w-full pl-10" placeholder="Titre, slug…" autocomplete="off" />
           </div>
         </div>
 
@@ -235,7 +235,7 @@ watch([q, statusFilter, trashed], () => {
     </div>
 
     <!-- Create -->
-    <div v-if="showCreate" class="card border-2 border-primary">
+    <div v-if="showCreate" id="create-project-panel" class="card border-2 border-primary">
       <div class="card-body space-y-4">
         <div class="flex items-center justify-between gap-3">
           <div class="space-y-1">
