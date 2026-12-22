@@ -208,16 +208,16 @@ watch([q, statusFilter, trashed], () => {
     <div class="card">
       <div class="card-body grid gap-4 md:grid-cols-6">
         <div class="md:col-span-3">
-          <label class="text-xs font-medium text-muted mb-1.5 block">Recherche</label>
+          <label for="studio-project-search" class="text-xs font-medium text-muted mb-1.5 block">Recherche</label>
           <div class="relative">
             <Icon name="mdi:magnify" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true" />
-            <input v-model="q" class="input w-full pl-10" placeholder="Titre, slug…" />
+            <input id="studio-project-search" v-model="q" class="input w-full pl-10" placeholder="Titre, slug…" autocomplete="off" />
           </div>
         </div>
 
         <div class="md:col-span-2">
-          <label class="text-xs font-medium text-muted mb-1.5 block">Statut</label>
-          <select v-model="statusFilter" class="input w-full">
+          <label for="studio-project-status" class="text-xs font-medium text-muted mb-1.5 block">Statut</label>
+          <select id="studio-project-status" v-model="statusFilter" class="input w-full">
             <option value="all">Tous</option>
             <option value="draft">Brouillon</option>
             <option value="active">Actif</option>
@@ -227,7 +227,7 @@ watch([q, statusFilter, trashed], () => {
 
         <div class="md:col-span-1 flex items-end">
           <label class="flex items-center gap-2 select-none cursor-pointer text-sm">
-            <input type="checkbox" v-model="trashed" class="checkbox" />
+            <input id="studio-project-trash" type="checkbox" v-model="trashed" class="checkbox" />
             <span class="text-muted">Corbeille</span>
           </label>
         </div>
@@ -297,7 +297,7 @@ watch([q, statusFilter, trashed], () => {
     <!-- List -->
     <div class="card overflow-hidden">
       <div class="card-body flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
-        <div class="text-sm text-muted">
+        <div class="text-sm text-muted" role="status" aria-live="polite" aria-atomic="true">
           <span v-if="pending" class="inline-flex items-center gap-2">
             <Icon name="mdi:loading" class="animate-spin" aria-hidden="true" />
             Chargement…
