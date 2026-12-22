@@ -157,12 +157,12 @@ async function removeProject () {
       </div>
 
       <div v-if="canManage" class="flex gap-2">
-        <button class="btn btn-primary focus-ring" :disabled="saving || pending" @click="save">
+        <button class="btn btn-primary focus-ring" :disabled="saving || pending" :aria-busy="saving" @click="save">
           <Icon name="mdi:content-save-outline" aria-hidden="true" />
           {{ t('common.save') }}
         </button>
 
-        <button class="btn btn-ghost focus-ring" :disabled="deleting" @click="removeProject">
+        <button class="btn btn-ghost focus-ring" :disabled="deleting" :aria-busy="deleting" @click="removeProject">
           <Icon name="mdi:trash-can-outline" aria-hidden="true" />
           {{ t('common.delete') }}
         </button>

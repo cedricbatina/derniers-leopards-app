@@ -5,6 +5,7 @@
   "scripts": {
     "test:a11y:explore-access": "node scripts/verify-explore-access-a11y.mjs",
     "test:a11y:studio-projects": "node scripts/verify-studio-projects-a11y.mjs",
+    "test:a11y:studio-project-form": "node scripts/verify-studio-project-form-a11y.mjs",
     "icons:brand": "node scripts/build-brand-assets.mjs",
     "verify:studio-narrative": "node scripts/verify-studio-narrative-spaces.mjs",
     "db:create-todos": "node scripts/create-todos-table.mjs",
