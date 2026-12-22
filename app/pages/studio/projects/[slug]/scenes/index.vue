@@ -178,7 +178,7 @@ function chapterLabel(id, chapterNo, title, partNo) {
         </div>
 
         <div class="md:col-span-6">
-          <button class="btn btn-primary w-full focus-ring" :disabled="creating" @click="createScene">
+          <button class="btn btn-primary w-full focus-ring" :disabled="creating" :aria-busy="creating" @click="createScene">
             <Icon name="mdi:plus" aria-hidden="true" />
             {{ t('common.create') }}
           </button>
