@@ -5,6 +5,7 @@
   "scripts": {
     "icons:brand": "node scripts/build-brand-assets.mjs",
     "test:nav-mobile-a11y": "node tests/nav-mobile-a11y.test.mjs",
+    "test:studio-scenes-a11y": "node tests/studio-scenes-a11y.test.mjs",
     "db:create-todos": "node scripts/create-todos-table.mjs",
     "db:seed-canon-characters": "node scripts/seed-canon-characters.mjs",
     "prebuild": "npm run icons:brand",
