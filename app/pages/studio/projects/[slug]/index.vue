@@ -24,6 +24,26 @@ const { data: booksData } = await useFetch(() => `/api/projects/${slug.value}/bo
 const booksCount = computed(() => booksData.value?.books?.length || 0)
 const canManage = computed(() => data.value?.project?.can_manage !== false)
 
+const resourceRequests = [
+  useFetch(() => `/api/projects/${slug.value}/characters`, { $fetch: apiFetch, credentials: 'include', headers: useRequestHeaders(['cookie']) }),
+  useFetch(() => `/api/projects/${slug.value}/scenes`, { $fetch: apiFetch, credentials: 'include', headers: useRequestHeaders(['cookie']) }),
+  useFetch(() => `/api/projects/${slug.value}/timeline`, { $fetch: apiFetch, credentials: 'include', headers: useRequestHeaders(['cookie']) }),
+  useFetch(() => `/api/projects/${slug.value}/glossary`, { $fetch: apiFetch, credentials: 'include', headers: useRequestHeaders(['cookie']) }),
+  useFetch(() => `/api/projects/${slug.value}/todos`, { $fetch: apiFetch, credentials: 'include', headers: useRequestHeaders(['cookie']) }),
+]
+
+const [charactersData, scenesData, timelineData, glossaryData, todosData] = resourceRequests
+const resourcePending = computed(() => resourceRequests.some((request) => request.pending.value))
+const resourceError = computed(() => resourceRequests.some((request) => request.error.value))
+const resourceStats = computed(() => [
+  { label: t('studio.project.books'), value: booksCount.value, icon: 'mdi:book-open-page-variant-outline', to: `/studio/projects/${slug.value}/books` },
+  { label: t('domain.character.plural'), value: charactersData.value?.characters?.length || 0, icon: 'mdi:account-group-outline', to: `/studio/projects/${slug.value}/characters` },
+  { label: t('domain.scene.plural'), value: scenesData.value?.scenes?.length || 0, icon: 'mdi:movie-open-outline', to: `/studio/projects/${slug.value}/scenes` },
+  { label: t('domain.timeline.plural'), value: timelineData.value?.events?.length || 0, icon: 'mdi:timeline-text-outline', to: `/studio/projects/${slug.value}/timeline` },
+  { label: t('studio.project.glossary'), value: glossaryData.value?.terms?.length || 0, icon: 'mdi:book-alphabet-outline', to: `/studio/projects/${slug.value}/glossary` },
+  { label: t('domain.todo.open'), value: (todosData.value?.todos || []).filter((todo) => todo.status !== 'completed').length, icon: 'mdi:checkbox-marked-circle-outline', to: `/studio/projects/${slug.value}/todos` },
+])
+
 const saving = ref(false)
 const deleting = ref(false)
 
@@ -111,7 +131,36 @@ async function removeProject () {
       </div>
     </div>
 
-    <div v-else class="card">
+    <section class="card" :aria-labelledby="`project-pulse-title-${slug}`">
+      <div class="card-body space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-muted">{{ t('studio.project.pulseKicker') }}</p>
+            <h2 :id="`project-pulse-title-${slug}`" class="text-lg font-semibold">{{ t('studio.project.pulseTitle') }}</h2>
+          </div>
+          <span v-if="resourcePending" class="text-xs text-muted" role="status">{{ t('studio.project.pulseLoading') }}</span>
+          <span v-else-if="resourceError" class="text-xs text-red-600" role="status">{{ t('studio.project.pulseUnavailable') }}</span>
+          <span v-else class="text-xs text-muted" role="status">{{ t('studio.project.pulseLive') }}</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <NuxtLink
+            v-for="stat in resourceStats"
+            :key="stat.label"
+            :to="localePath(stat.to)"
+            class="rounded-xl border border-border bg-surface2 p-3 transition hover:-translate-y-0.5 hover:shadow-soft focus-ring"
+          >
+            <div class="flex items-center justify-between gap-2 text-muted">
+              <Icon :name="stat.icon" aria-hidden="true" />
+              <span class="text-2xl font-extrabold text-text">{{ stat.value }}</span>
+            </div>
+            <div class="mt-2 text-xs font-semibold text-subtle">{{ stat.label }}</div>
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <div class="card">
       <div class="card-body grid gap-3 md:grid-cols-2">
         <div>
           <label class="text-xs text-muted">{{ t('studio.project.defaultTitle') }}</label>

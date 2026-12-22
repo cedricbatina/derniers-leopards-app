@@ -197,7 +197,12 @@
       "scenesHint": "Escrever e estruturar.",
       "timelineHint": "Cronologia.",
       "glossary": "Glossário",
-      "glossaryHint": "Termos e vocabulário."
+      "glossaryHint": "Termos e vocabulário.",
+      "pulseKicker": "Estado do estúdio",
+      "pulseTitle": "Conteúdo do projeto num relance",
+      "pulseLoading": "A carregar…",
+      "pulseUnavailable": "Alguns contadores estão indisponíveis",
+      "pulseLive": "Dados atuais deste projeto"
     },
     "scenes": {
       "backToProject": "Voltar ao projeto",
@@ -624,6 +629,7 @@
     "todo": {
       "singular": "Tarefa",
       "plural": "Tarefas",
+      "open": "Tarefas abertas",
       "create": "Criar tarefa",
       "edit": "Editar tarefa",
       "title": "Título",

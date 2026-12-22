@@ -198,7 +198,12 @@
       "scenesHint": "Write and structure.",
       "timelineHint": "Chronology.",
       "glossary": "Glossary",
-      "glossaryHint": "Terms and vocabulary."
+      "glossaryHint": "Terms and vocabulary.",
+      "pulseKicker": "Workspace pulse",
+      "pulseTitle": "Project content at a glance",
+      "pulseLoading": "Loading…",
+      "pulseUnavailable": "Some counts are unavailable",
+      "pulseLive": "Live from this project"
     },
     "scenes": {
       "backToProject": "Back to project",
@@ -621,6 +626,7 @@
     "todo": {
       "singular": "Task",
       "plural": "Tasks",
+      "open": "Open tasks",
       "create": "Create task",
       "edit": "Edit task",
       "title": "Title",

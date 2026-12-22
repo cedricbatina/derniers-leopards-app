@@ -419,6 +419,7 @@
     "todo": {
       "singular": "Tâche",
       "plural": "Tâches",
+      "open": "Tâches ouvertes",
       "create": "Créer une tâche",
       "edit": "Modifier la tâche",
       "title": "Titre",
@@ -619,7 +620,12 @@
       "scenesHint": "Écrire et structurer.",
       "timelineHint": "Chronologie.",
       "glossary": "Glossaire",
-      "glossaryHint": "Termes et vocabulaire."
+      "glossaryHint": "Termes et vocabulaire.",
+      "pulseKicker": "État de l’atelier",
+      "pulseTitle": "Contenu du projet en un coup d’œil",
+      "pulseLoading": "Chargement…",
+      "pulseUnavailable": "Certains compteurs sont indisponibles",
+      "pulseLive": "Données à jour pour ce projet"
     },
     "scenes": {
       "backToProject": "Retour au projet",
