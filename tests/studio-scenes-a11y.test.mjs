@@ -21,8 +21,7 @@ test('studio scenes form controls are explicitly labelled', () => {
     assert.match(page, new RegExp(`id=["']${id}["']`))
   }
 
-  assert.match(page, /role="status" aria-live="polite"/)
-  assert.match(page, /:disabled="creating" :aria-busy="creating"/)
+  assert.match(page, /role="status" aria-live="polite"/)`r`n  assert.match(page, /:disabled="creating" :aria-busy="creating"/)
   assert.match(page, /:aria-label="`\$\{t\('common\.delete'\)\}/)
   assert.match(page, /:aria-label="`\$\{t\('common\.restore'\)\}/)
 })
