@@ -114,7 +114,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="space-y-6 sm:space-y-10">
+  <section class="space-y-6 sm:space-y-10" aria-labelledby="explore-access-title">
     <!-- HERO -->
     <div class="card card-hover card-accent accent-copper overflow-hidden js-reveal">
       <div class="card-body">
@@ -124,7 +124,7 @@ onBeforeUnmount(() => {
             {{ t('explore.access.hero.badge') }}
           </p>
 
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight title-gradient title-underline">
+          <h1 id="explore-access-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight title-gradient title-underline">
             {{ t('explore.access.hero.title') }}
           </h1>
 
@@ -165,9 +165,9 @@ onBeforeUnmount(() => {
               <Icon name="mdi:cookie-lock" aria-hidden="true" />
               {{ t('explore.access.cards.auth.badge') }}
             </div>
-            <div class="font-extrabold text-lg title-gradient">
+            <h2 class="font-extrabold text-lg title-gradient">
               {{ t('explore.access.cards.auth.title') }}
-            </div>
+            </h2>
             <p class="text-sm text-muted">
               {{ t('explore.access.cards.auth.desc') }}
             </p>
@@ -186,9 +186,9 @@ onBeforeUnmount(() => {
               <Icon name="mdi:shield-account-outline" aria-hidden="true" />
               {{ t('explore.access.cards.roles.badge') }}
             </div>
-            <div class="font-extrabold text-lg title-gradient">
+            <h2 class="font-extrabold text-lg title-gradient">
               {{ t('explore.access.cards.roles.title') }}
-            </div>
+            </h2>
             <p class="text-sm text-muted">
               {{ t('explore.access.cards.roles.desc') }}
             </p>
@@ -207,9 +207,9 @@ onBeforeUnmount(() => {
               <Icon name="mdi:lock-check-outline" aria-hidden="true" />
               {{ t('explore.access.cards.audit.badge') }}
             </div>
-            <div class="font-extrabold text-lg title-gradient">
+            <h2 class="font-extrabold text-lg title-gradient">
               {{ t('explore.access.cards.audit.title') }}
-            </div>
+            </h2>
             <p class="text-sm text-muted">
               {{ t('explore.access.cards.audit.desc') }}
             </p>
@@ -223,9 +223,9 @@ onBeforeUnmount(() => {
       <div class="card-body">
         <div class="flex items-center justify-between gap-3">
           <div>
-            <div class="font-extrabold text-lg title-gradient">
+            <h2 id="explore-access-levels-title" class="font-extrabold text-lg title-gradient">
               {{ t('explore.access.levels.title') }}
-            </div>
+            </h2>
             <div class="text-sm text-muted">
               {{ t('explore.access.levels.subtitle') }}
             </div>
@@ -248,9 +248,9 @@ onBeforeUnmount(() => {
                   <Icon name="mdi:eye-outline" aria-hidden="true" />
                   {{ t('explore.access.levels.viewer.badge') }}
                 </div>
-                <div class="font-extrabold title-gradient">
+                <h3 class="font-extrabold title-gradient">
                   {{ t('explore.access.levels.viewer.title') }}
-                </div>
+                </h3>
                 <p class="text-sm text-muted">
                   {{ t('explore.access.levels.viewer.desc') }}
                 </p>
@@ -269,9 +269,9 @@ onBeforeUnmount(() => {
                   <Icon name="mdi:pencil-outline" aria-hidden="true" />
                   {{ t('explore.access.levels.editor.badge') }}
                 </div>
-                <div class="font-extrabold title-gradient">
+                <h3 class="font-extrabold title-gradient">
                   {{ t('explore.access.levels.editor.title') }}
-                </div>
+                </h3>
                 <p class="text-sm text-muted">
                   {{ t('explore.access.levels.editor.desc') }}
                 </p>
@@ -290,9 +290,9 @@ onBeforeUnmount(() => {
                   <Icon name="mdi:crown-outline" aria-hidden="true" />
                   {{ t('explore.access.levels.owner.badge') }}
                 </div>
-                <div class="font-extrabold title-gradient">
+                <h3 class="font-extrabold title-gradient">
                   {{ t('explore.access.levels.owner.title') }}
-                </div>
+                </h3>
                 <p class="text-sm text-muted">
                   {{ t('explore.access.levels.owner.desc') }}
                 </p>
@@ -311,9 +311,9 @@ onBeforeUnmount(() => {
             <Icon name="mdi:flash-outline" aria-hidden="true" />
             {{ t('explore.access.bottom.badge') }}
           </div>
-          <div class="font-extrabold text-lg title-gradient">
+          <h2 class="font-extrabold text-lg title-gradient">
             {{ t('explore.access.bottom.title') }}
-          </div>
+          </h2>
           <p class="text-sm text-muted">
             {{ t('explore.access.bottom.desc') }}
           </p>
