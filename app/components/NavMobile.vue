@@ -4,15 +4,23 @@ import { useLocalePath } from '#imports'
 
 const open = ref(false)
 const localePath = useLocalePath()
+const { t } = useI18n()
 </script>
 
 <template>
   <div class="sm:hidden relative">
-    <button type="button" class="btn btn-ghost btn-icon focus-ring" @click="open = !open" aria-label="Menu">
+    <button
+      type="button"
+      class="btn btn-ghost btn-icon focus-ring"
+      @click="open = !open"
+      :aria-label="t('nav.menu')"
+      :aria-expanded="open ? 'true' : 'false'"
+      aria-controls="mobile-navigation"
+    >
       <Icon name="mdi:menu" aria-hidden="true" />
     </button>
 
-    <div v-if="open" class="menu-pop card" @click="open=false">
+    <div v-if="open" id="mobile-navigation" class="menu-pop card" @click="open=false">
       <NuxtLink :to="localePath('/explore')" class="menu-item">Explore</NuxtLink>
       <NuxtLink :to="localePath('/studio/projects')" class="menu-item">Studio</NuxtLink>
     </div>

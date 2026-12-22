@@ -146,6 +146,7 @@
   },
   "nav": {
     "aria": "Main navigation",
+    "menu": "Menu",
     "home": "Home",
     "dashboard": "Dashboard",
     "studio": "Studio",
