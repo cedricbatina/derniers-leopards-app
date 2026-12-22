@@ -16,11 +16,12 @@ const { t } = useI18n()
       :aria-label="t('nav.menu')"
       :aria-expanded="open ? 'true' : 'false'"
       aria-controls="mobile-navigation"
+      aria-haspopup="true"
     >
       <Icon name="mdi:menu" aria-hidden="true" />
     </button>
 
-    <div v-if="open" id="mobile-navigation" class="menu-pop card" @click="open=false">
+    <div v-if="open" id="mobile-navigation" class="menu-pop card" @click="open=false" @keydown.esc="open=false">
       <NuxtLink :to="localePath('/explore')" class="menu-item">Explore</NuxtLink>
       <NuxtLink :to="localePath('/studio/projects')" class="menu-item">Studio</NuxtLink>
     </div>
