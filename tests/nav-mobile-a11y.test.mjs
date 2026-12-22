@@ -8,7 +8,9 @@ const component = await readFile(new URL('app/components/NavMobile.vue', root), 
 assert.match(component, /:aria-label="t\('nav\.menu'\)"/)
 assert.match(component, /:aria-expanded="open \? 'true' : 'false'"/)
 assert.match(component, /aria-controls="mobile-navigation"/)
+assert.match(component, /aria-haspopup="true"/)
 assert.match(component, /id="mobile-navigation"/)
+assert.match(component, /@keydown\.esc="open=false"/)
 
 for (const locale of ['fr', 'en', 'pt']) {
   const messages = JSON.parse(await readFile(new URL(`i18n/locales/${locale}.json`, root), 'utf8'))
