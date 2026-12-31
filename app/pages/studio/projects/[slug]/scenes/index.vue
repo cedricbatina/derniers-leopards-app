@@ -148,8 +148,8 @@ function chapterLabel(id, chapterNo, title, partNo) {
         </div>
 
         <div class="md:col-span-2">
-          <label for="scene-chapter" class="text-xs text-muted">{{ t('studio.scenes.newSceneChapter') }}</label>
-          <select id="scene-chapter" v-model="form.chapter_id" class="input w-full">
+          <label for="scenes-new-chapter" class="text-xs text-muted">{{ t('studio.scenes.newSceneChapter') }}</label>
+          <select id="scenes-new-chapter" v-model="form.chapter_id" class="input w-full">
             <option value="">{{ t('studio.scenes.select') }}</option>
             <option v-for="c in chapterOptions" :key="c.id" :value="String(c.id)">
               {{ chapterLabel(c.id, c.chapter_no, c.title, c.part_no) }}
@@ -158,27 +158,27 @@ function chapterLabel(id, chapterNo, title, partNo) {
         </div>
 
         <div class="md:col-span-1">
-          <label for="scene-number" class="text-xs text-muted">{{ t('studio.scenes.number') }}</label>
-          <input id="scene-number" v-model="form.scene_no" class="input w-full" placeholder="1" />
+          <label for="scenes-number" class="text-xs text-muted">{{ t('studio.scenes.number') }}</label>
+          <input id="scenes-number" v-model="form.scene_no" class="input w-full" placeholder="1" />
         </div>
 
         <div class="md:col-span-2">
-          <label for="scene-title" class="text-xs text-muted">{{ t('studio.scenes.title') }}</label>
-          <input id="scene-title" v-model="form.title" class="input w-full" :placeholder="t('studio.scenes.titlePlaceholder')" />
+          <label for="scenes-title" class="text-xs text-muted">{{ t('studio.scenes.title') }}</label>
+          <input id="scenes-title" v-model="form.title" class="input w-full" :placeholder="t('studio.scenes.titlePlaceholder')" />
         </div>
 
         <div class="md:col-span-2">
-          <label for="scene-slug" class="text-xs text-muted">{{ t('studio.scenes.slugOptional') }}</label>
-          <input id="scene-slug" v-model="form.slug" class="input w-full" placeholder="mbuila-desolation" />
+          <label for="scenes-slug" class="text-xs text-muted">{{ t('studio.scenes.slugOptional') }}</label>
+          <input id="scenes-slug" v-model="form.slug" class="input w-full" placeholder="mbuila-desolation" />
         </div>
 
         <div class="md:col-span-6">
-          <label for="scene-summary" class="text-xs text-muted">{{ t('studio.scenes.summary') }}</label>
-          <textarea id="scene-summary" v-model="form.summary" class="input w-full min-h-24" :placeholder="t('studio.scenes.summaryPlaceholder')" />
+          <label for="scenes-summary" class="text-xs text-muted">{{ t('studio.scenes.summary') }}</label>
+          <textarea id="scenes-summary" v-model="form.summary" class="input w-full min-h-24" :placeholder="t('studio.scenes.summaryPlaceholder')" />
         </div>
 
         <div class="md:col-span-6">
-          <button class="btn btn-primary w-full focus-ring" :disabled="creating" :aria-busy="creating" @click="createScene">
+          <button class="btn btn-primary w-full focus-ring" :disabled="creating" @click="createScene">
             <Icon name="mdi:plus" aria-hidden="true" />
             {{ t('common.create') }}
           </button>
@@ -186,13 +186,13 @@ function chapterLabel(id, chapterNo, title, partNo) {
       </div>
     </div>
 
-    <div v-if="error && !isNarrativeAccessDenied(error)" class="card">
+    <div v-if="error && !isNarrativeAccessDenied(error)" class="card" role="alert">
       <div class="card-body text-sm">{{ t('common.error') }}: {{ error?.statusMessage || error }}</div>
     </div>
 
     <div class="card overflow-hidden">
-      <div class="card-body flex items-center justify-between">
-        <div class="text-sm text-muted" role="status" aria-live="polite" aria-atomic="true">
+      <div class="card-body flex items-center justify-between" role="status" aria-live="polite" aria-atomic="true">
+        <div class="text-sm text-muted">
           <span v-if="pending">{{ t('common.loading') }}</span>
           <span v-else>{{ t('studio.scenes.count', { count: data?.scenes?.length || 0 }) }}</span>
         </div>
@@ -223,7 +223,8 @@ function chapterLabel(id, chapterNo, title, partNo) {
               <button
                 v-if="!s.deleted_at"
                 class="btn btn-ghost focus-ring"
-                :aria-label="`${t('common.delete')} ${s.title || s.slug}`"
+                :aria-label="`${t('common.delete')}: ${s.title || s.slug}`"
+                :title="t('common.delete')"
                 @click.prevent.stop="softDelete(s)"
               >
                 <Icon name="mdi:trash-can-outline" aria-hidden="true" />
@@ -232,7 +233,8 @@ function chapterLabel(id, chapterNo, title, partNo) {
               <button
                 v-else
                 class="btn btn-ghost focus-ring"
-                :aria-label="`${t('common.restore')} ${s.title || s.slug}`"
+                :aria-label="`${t('common.restore')}: ${s.title || s.slug}`"
+                :title="t('common.restore')"
                 @click.prevent.stop="restore(s)"
               >
                 <Icon name="mdi:backup-restore" aria-hidden="true" />
