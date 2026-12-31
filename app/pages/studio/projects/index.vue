@@ -235,13 +235,13 @@ watch([q, statusFilter, trashed], () => {
     </div>
 
     <!-- Create -->
-    <div v-if="showCreate" class="card border-2 border-primary">
+    <div v-if="showCreate" class="card border-2 border-primary" aria-labelledby="create-project-title">
       <div class="card-body space-y-4">
         <div class="flex items-center justify-between gap-3">
           <div class="space-y-1">
             <div class="font-semibold flex items-center gap-2">
               <Icon name="mdi:rocket-launch-outline" aria-hidden="true" />
-              <span>Créer un projet</span>
+              <span id="create-project-title">Créer un projet</span>
             </div>
             <p class="text-xs text-muted">Un titre suffit pour démarrer. Tu pourras compléter ensuite.</p>
           </div>
@@ -249,18 +249,18 @@ watch([q, statusFilter, trashed], () => {
 
         <div class="grid gap-4 md:grid-cols-6">
           <div class="md:col-span-3">
-            <label class="text-xs font-medium text-muted mb-1.5 block">Titre *</label>
-            <input v-model="form.title" class="input w-full" placeholder="ex. Les derniers léopards" />
+            <label for="new-project-title" class="text-xs font-medium text-muted mb-1.5 block">Titre *</label>
+            <input id="new-project-title" v-model="form.title" class="input w-full" placeholder="ex. Les derniers léopards" />
           </div>
 
           <div class="md:col-span-2">
-            <label class="text-xs font-medium text-muted mb-1.5 block">Slug (optionnel)</label>
-            <input v-model="form.slug" class="input w-full font-mono" placeholder="les-derniers-leopards" />
+            <label for="new-project-slug" class="text-xs font-medium text-muted mb-1.5 block">Slug (optionnel)</label>
+            <input id="new-project-slug" v-model="form.slug" class="input w-full font-mono" placeholder="les-derniers-leopards" />
           </div>
 
           <div class="md:col-span-1">
-            <label class="text-xs font-medium text-muted mb-1.5 block">Statut</label>
-            <select v-model="form.status" class="input w-full">
+            <label for="new-project-status" class="text-xs font-medium text-muted mb-1.5 block">Statut</label>
+            <select id="new-project-status" v-model="form.status" class="input w-full">
               <option value="draft">Brouillon</option>
               <option value="active">Actif</option>
               <option value="archived">Archivé</option>
@@ -268,8 +268,8 @@ watch([q, statusFilter, trashed], () => {
           </div>
 
           <div class="md:col-span-6">
-            <label class="text-xs font-medium text-muted mb-1.5 block">Logline (optionnel)</label>
-            <textarea v-model="form.logline" class="input w-full min-h-24" placeholder="Une phrase pour cadrer le projet…" />
+            <label for="new-project-logline" class="text-xs font-medium text-muted mb-1.5 block">Logline (optionnel)</label>
+            <textarea id="new-project-logline" v-model="form.logline" class="input w-full min-h-24" placeholder="Une phrase pour cadrer le projet…" />
           </div>
         </div>
 
@@ -284,7 +284,7 @@ watch([q, statusFilter, trashed], () => {
     </div>
 
     <!-- Errors -->
-    <div v-if="error" class="card border border-red-500/40 bg-red-500/10">
+    <div v-if="error" class="card border border-red-500/40 bg-red-500/10" role="alert">
       <div class="card-body flex items-start gap-3 text-sm">
         <Icon name="mdi:alert-circle" class="mt-0.5 text-red-600" aria-hidden="true" />
         <div class="text-red-700 dark:text-red-300">
