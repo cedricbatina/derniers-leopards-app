@@ -603,9 +603,12 @@
     "project": {
       "title": "Projet",
       "narrativeSpaces": "Espaces narratifs",
+      "workspaceShortcuts": "Raccourcis de l’espace de travail",
       "narrativeSpacesHint": "Repère en un regard les éléments déjà structurés dans ce projet.",
       "narrativeSpacesLoading": "Chargement des espaces narratifs…",
       "narrativeSpaceAria": "Ouvrir {label} : {count} élément(s). {hint}",
+      "narrativeSpaceLoading": "Ouvrir {label} : chargement en cours. {hint}",
+      "narrativeSpaceUnavailable": "Ouvrir {label} : valeur indisponible. {hint}",
       "backToProjects": "Retour aux projets",
       "slugImmutable": "Le slug est immuable :",
       "readOnly": "Lecture seule : tu consultes cette saga, tu ne la modifies pas.",

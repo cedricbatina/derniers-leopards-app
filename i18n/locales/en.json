@@ -182,9 +182,12 @@
     "project": {
       "title": "Project",
       "narrativeSpaces": "Narrative spaces",
+      "workspaceShortcuts": "Workspace shortcuts",
       "narrativeSpacesHint": "See at a glance what has already been structured in this project.",
       "narrativeSpacesLoading": "Loading narrative spaces…",
       "narrativeSpaceAria": "Open {label}: {count} item(s). {hint}",
+      "narrativeSpaceLoading": "Open {label}: loading. {hint}",
+      "narrativeSpaceUnavailable": "Open {label}: value unavailable. {hint}",
       "backToProjects": "Back to projects",
       "slugImmutable": "The slug cannot be changed:",
       "readOnly": "Read-only: you can view this saga but cannot edit it.",

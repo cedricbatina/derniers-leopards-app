@@ -15,78 +15,96 @@ const { data, pending, refresh, error } = await useFetch(() => `/api/projects/${
   headers: useRequestHeaders(['cookie']),
 })
 
-const { data: booksData, pending: booksPending } = await useFetch(() => `/api/projects/${slug.value}/books`, {
+const { data: booksData, pending: booksPending, error: booksError } = await useFetch(() => `/api/projects/${slug.value}/books`, {
   $fetch: apiFetch,
   credentials: 'include',
   headers: useRequestHeaders(['cookie']),
 })
 
-const { data: charactersData, pending: charactersPending } = await useFetch(() => `/api/projects/${slug.value}/characters`, {
+const { data: charactersData, pending: charactersPending, error: charactersError } = await useFetch(() => `/api/projects/${slug.value}/characters`, {
   $fetch: apiFetch,
   credentials: 'include',
   headers: useRequestHeaders(['cookie']),
 })
 
-const { data: scenesData, pending: scenesPending } = await useFetch(() => `/api/projects/${slug.value}/scenes`, {
+const { data: scenesData, pending: scenesPending, error: scenesError } = await useFetch(() => `/api/projects/${slug.value}/scenes`, {
   $fetch: apiFetch,
   credentials: 'include',
   headers: useRequestHeaders(['cookie']),
 })
 
-const { data: timelineData, pending: timelinePending } = await useFetch(() => `/api/projects/${slug.value}/timeline`, {
+const { data: timelineData, pending: timelinePending, error: timelineError } = await useFetch(() => `/api/projects/${slug.value}/timeline`, {
   $fetch: apiFetch,
   credentials: 'include',
   headers: useRequestHeaders(['cookie']),
 })
 
 const booksCount = computed(() => booksData.value?.books?.length || 0)
+const narrativeSpaceAriaLabel = ({ label, hint, count, pending, available }) => t(
+  pending
+    ? 'studio.project.narrativeSpaceLoading'
+    : available
+      ? 'studio.project.narrativeSpaceAria'
+      : 'studio.project.narrativeSpaceUnavailable',
+  { label, count, hint },
+)
+
 const narrativeSpaces = computed(() => [
   {
     key: 'books',
     icon: 'mdi:bookshelf',
     count: booksCount.value,
     pending: booksPending.value,
+    available: !booksPending.value && !booksError.value && Array.isArray(booksData.value?.books),
     to: `/studio/projects/${slug.value}/books`,
     label: t('studio.project.books'),
     hint: t('studio.project.booksHint'),
-    ariaLabel: t('studio.project.narrativeSpaceAria', { label: t('studio.project.books'), count: booksCount.value, hint: t('studio.project.booksHint') }),
+    ariaLabel: narrativeSpaceAriaLabel({ label: t('studio.project.books'), count: booksCount.value, hint: t('studio.project.booksHint'), pending: booksPending.value, available: !booksPending.value && !booksError.value && Array.isArray(booksData.value?.books) }),
   },
   {
     key: 'characters',
     icon: 'mdi:account-group-outline',
     count: charactersData.value?.characters?.length || 0,
     pending: charactersPending.value,
+    available: !charactersPending.value && !charactersError.value && Array.isArray(charactersData.value?.characters),
     to: `/studio/projects/${slug.value}/characters`,
     label: t('domain.character.plural'),
     hint: t('studio.project.charactersHint'),
-    ariaLabel: t('studio.project.narrativeSpaceAria', { label: t('domain.character.plural'), count: charactersData.value?.characters?.length || 0, hint: t('studio.project.charactersHint') }),
+    ariaLabel: narrativeSpaceAriaLabel({ label: t('domain.character.plural'), count: charactersData.value?.characters?.length || 0, hint: t('studio.project.charactersHint'), pending: charactersPending.value, available: !charactersPending.value && !charactersError.value && Array.isArray(charactersData.value?.characters) }),
   },
   {
     key: 'scenes',
     icon: 'mdi:movie-open-outline',
     count: scenesData.value?.scenes?.length || 0,
     pending: scenesPending.value,
+    available: !scenesPending.value && !scenesError.value && Array.isArray(scenesData.value?.scenes),
     to: `/studio/projects/${slug.value}/scenes`,
     label: t('domain.scene.plural'),
     hint: t('studio.project.scenesHint'),
-    ariaLabel: t('studio.project.narrativeSpaceAria', { label: t('domain.scene.plural'), count: scenesData.value?.scenes?.length || 0, hint: t('studio.project.scenesHint') }),
+    ariaLabel: narrativeSpaceAriaLabel({ label: t('domain.scene.plural'), count: scenesData.value?.scenes?.length || 0, hint: t('studio.project.scenesHint'), pending: scenesPending.value, available: !scenesPending.value && !scenesError.value && Array.isArray(scenesData.value?.scenes) }),
   },
   {
     key: 'timeline',
     icon: 'mdi:timeline-text-outline',
     count: timelineData.value?.events?.length || 0,
     pending: timelinePending.value,
+    available: !timelinePending.value && !timelineError.value && Array.isArray(timelineData.value?.events),
     to: `/studio/projects/${slug.value}/timeline`,
     label: t('domain.timeline.plural'),
     hint: t('studio.project.timelineHint'),
-    ariaLabel: t('studio.project.narrativeSpaceAria', { label: t('domain.timeline.plural'), count: timelineData.value?.events?.length || 0, hint: t('studio.project.timelineHint') }),
+    ariaLabel: narrativeSpaceAriaLabel({ label: t('domain.timeline.plural'), count: timelineData.value?.events?.length || 0, hint: t('studio.project.timelineHint'), pending: timelinePending.value, available: !timelinePending.value && !timelineError.value && Array.isArray(timelineData.value?.events) }),
   },
 ])
 const narrativeSpacesLoading = computed(() => narrativeSpaces.value.some(space => space.pending))
 const narrativeSpacesSummary = computed(() => narrativeSpaces.value
-  .map(space => `${space.label}: ${space.count}`)
+  .map(space => `${space.label}: ${space.available ? space.count : "—"}`)
   .join(', '))
 const canManage = computed(() => data.value?.project?.can_manage === true)
+
+const nextAction = computed(() => {
+  if (!canManage.value || error.value || !narrativeSpaces.value.every(space => space.available)) return null
+  return narrativeSpaces.value.find(space => space.count === 0) || null
+})
 
 const saving = ref(false)
 const deleting = ref(false)
@@ -238,7 +256,7 @@ async function removeProject () {
             </div>
             <span class="text-2xl font-extrabold tabular-nums">
               <Icon v-if="space.pending" name="mdi:loading" class="animate-spin motion-reduce:animate-none text-base text-muted" aria-hidden="true" />
-              <template v-else>{{ space.count }}</template>
+              <template v-else>{{ space.available ? space.count : "—" }}</template>
             </span>
           </div>
           <div class="mt-5 font-bold group-hover:text-primary">{{ space.label }}</div>
@@ -250,51 +268,64 @@ async function removeProject () {
       </p>
     </section>
 
-    <!-- Workspace shortcuts -->
-    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <section v-if="nextAction" class="card border-primary/20">
+      <NuxtLink class="card-body flex items-center gap-3 focus-ring hover:bg-surface2" :to="localePath(nextAction.to)">
+        <Icon :name="nextAction.icon" class="text-2xl text-primary" aria-hidden="true" />
+        <div class="flex-1">
+          <h2 class="font-bold">{{ nextAction.label }}</h2>
+          <p class="text-sm text-muted">{{ nextAction.hint }}</p>
+        </div>
+        <Icon name="mdi:arrow-right" aria-hidden="true" />
+      </NuxtLink>
+    </section>
+
+    <section aria-labelledby="workspace-shortcuts-heading">
+      <h2 id="workspace-shortcuts-heading" class="sr-only">{{ t('studio.project.workspaceShortcuts') }}</h2>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <template v-if="booksCount > 0">
-        <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/books`)">
+        <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" aria-describedby="workspace-books-hint" :to="localePath(`/studio/projects/${slug}/books`)">
           <div class="card-body">
             <div class="font-extrabold">{{ t('studio.project.books') }}</div>
-            <div class="text-xs text-muted mt-1">{{ t('studio.project.booksHint') }}</div>
+            <div id="workspace-books-hint" class="text-xs text-muted mt-1">{{ t('studio.project.booksHint') }}</div>
           </div>
         </NuxtLink>
       </template>
 
-      <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/characters`)">
+      <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" aria-describedby="workspace-characters-hint" :to="localePath(`/studio/projects/${slug}/characters`)">
         <div class="card-body">
           <div class="font-extrabold">{{ t('domain.character.plural') }}</div>
-          <div class="text-xs text-muted mt-1">{{ t('studio.project.charactersHint') }}</div>
+          <div id="workspace-characters-hint" class="text-xs text-muted mt-1">{{ t('studio.project.charactersHint') }}</div>
         </div>
       </NuxtLink>
 
-      <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/scenes`)">
+      <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" aria-describedby="workspace-scenes-hint" :to="localePath(`/studio/projects/${slug}/scenes`)">
         <div class="card-body">
           <div class="font-extrabold">{{ t('domain.scene.plural') }}</div>
-          <div class="text-xs text-muted mt-1">{{ t('studio.project.scenesHint') }}</div>
+          <div id="workspace-scenes-hint" class="text-xs text-muted mt-1">{{ t('studio.project.scenesHint') }}</div>
         </div>
       </NuxtLink>
 
-      <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/timeline`)">
+      <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" aria-describedby="workspace-timeline-hint" :to="localePath(`/studio/projects/${slug}/timeline`)">
         <div class="card-body">
           <div class="font-extrabold">{{ t('domain.timeline.plural') }}</div>
-          <div class="text-xs text-muted mt-1">{{ t('studio.project.timelineHint') }}</div>
+          <div id="workspace-timeline-hint" class="text-xs text-muted mt-1">{{ t('studio.project.timelineHint') }}</div>
         </div>
       </NuxtLink>
 
-      <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/glossary`)">
+      <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" aria-describedby="workspace-glossary-hint" :to="localePath(`/studio/projects/${slug}/glossary`)">
         <div class="card-body">
           <div class="font-extrabold">{{ t('studio.project.glossary') }}</div>
-          <div class="text-xs text-muted mt-1">{{ t('studio.project.glossaryHint') }}</div>
+          <div id="workspace-glossary-hint" class="text-xs text-muted mt-1">{{ t('studio.project.glossaryHint') }}</div>
         </div>
       </NuxtLink>
 
-      <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" :to="localePath(`/studio/projects/${slug}/todos`)">
+      <NuxtLink class="card focus-ring transition-colors hover:bg-surface2" aria-describedby="workspace-todos-hint" :to="localePath(`/studio/projects/${slug}/todos`)">
         <div class="card-body">
           <div class="font-extrabold">{{ $t('domain.todo.plural') }}</div>
-          <div class="text-xs text-muted mt-1">{{ $t('domain.todo.projectTodos') }}</div>
+          <div id="workspace-todos-hint" class="text-xs text-muted mt-1">{{ $t('domain.todo.projectTodos') }}</div>
         </div>
       </NuxtLink>
-    </div>
+      </div>
+    </section>
   </div>
 </template>
