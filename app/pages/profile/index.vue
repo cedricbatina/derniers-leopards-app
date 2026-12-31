@@ -15,7 +15,7 @@
     </div>
 
     <!-- Error State -->
-    <div v-else-if="error" class="card border border-red-500/50 bg-red-500/10">
+    <div v-else-if="error" class="card border border-red-500/50 bg-red-500/10" role="alert">
       <div class="card-body">
         <div class="flex items-center gap-2 text-red-600 dark:text-red-400">
           <Icon name="mdi:alert-circle" />
@@ -67,6 +67,7 @@
 
             <!-- Edit Button -->
             <button
+              type="button"
               @click="toggleEdit"
               :class="`btn ${isEditing ? 'btn-ghost' : 'btn-primary'}`"
             >
@@ -80,8 +81,8 @@
       <!-- Edit Form -->
       <Transition name="fade">
         <div v-if="isEditing" class="card border border-primary/50 bg-primary/5">
-          <div class="card-body space-y-4">
-            <h3 class="font-bold text-lg flex items-center gap-2">
+          <div class="card-body space-y-4" role="region" aria-labelledby="profile-edit-heading">
+            <h3 id="profile-edit-heading" class="font-bold text-lg flex items-center gap-2">
               <Icon name="mdi:pencil" />
               {{ t('profile.editProfile') }}
             </h3>
@@ -89,10 +90,11 @@
             <!-- Form Fields -->
             <div class="grid gap-4 sm:grid-cols-2">
               <div class="sm:col-span-2">
-                <label class="block text-sm font-medium mb-2">
+                <label for="profile-display-name" class="block text-sm font-medium mb-2">
                   {{ t('profile.displayName') }}
                 </label>
                 <input
+                  id="profile-display-name"
                   v-model="editForm.display_name"
                   type="text"
                   class="input w-full"
@@ -102,10 +104,11 @@
               </div>
 
               <div>
-                <label class="block text-sm font-medium mb-2">
+                <label for="profile-first-name" class="block text-sm font-medium mb-2">
                   {{ t('profile.firstName') }}
                 </label>
                 <input
+                  id="profile-first-name"
                   v-model="editForm.first_name"
                   type="text"
                   class="input w-full"
@@ -115,10 +118,11 @@
               </div>
 
               <div>
-                <label class="block text-sm font-medium mb-2">
+                <label for="profile-last-name" class="block text-sm font-medium mb-2">
                   {{ t('profile.lastName') }}
                 </label>
                 <input
+                  id="profile-last-name"
                   v-model="editForm.last_name"
                   type="text"
                   class="input w-full"
@@ -128,10 +132,11 @@
               </div>
 
               <div class="sm:col-span-2">
-                <label class="block text-sm font-medium mb-2">
+                <label for="profile-bio" class="block text-sm font-medium mb-2">
                   {{ t('profile.bio') }}
                 </label>
                 <textarea
+                  id="profile-bio"
                   v-model="editForm.bio"
                   class="input w-full resize-none h-24"
                   placeholder="Tell us about yourself..."
@@ -140,10 +145,11 @@
               </div>
 
               <div class="sm:col-span-2">
-                <label class="block text-sm font-medium mb-2">
+                <label for="profile-website" class="block text-sm font-medium mb-2">
                   {{ t('profile.website') }}
                 </label>
                 <input
+                  id="profile-website"
                   v-model="editForm.website"
                   type="url"
                   class="input w-full"
@@ -153,10 +159,10 @@
               </div>
 
               <div>
-                <label class="block text-sm font-medium mb-2">
+                <label for="profile-locale" class="block text-sm font-medium mb-2">
                   {{ t('profile.locale') }}
                 </label>
-                <select v-model="editForm.locale" class="input w-full" :disabled="saving">
+                <select id="profile-locale" v-model="editForm.locale" class="input w-full" :disabled="saving">
                   <option value="en">English</option>
                   <option value="fr">Français</option>
                   <option value="pt">Português</option>
@@ -164,10 +170,11 @@
               </div>
 
               <div>
-                <label class="block text-sm font-medium mb-2">
+                <label for="profile-timezone" class="block text-sm font-medium mb-2">
                   {{ t('profile.timezone') }}
                 </label>
                 <input
+                  id="profile-timezone"
                   v-model="editForm.timezone"
                   type="text"
                   class="input w-full"
@@ -177,9 +184,14 @@
               </div>
             </div>
 
+            <p v-if="saving || saveError" :class="saveError ? 'text-red-600 dark:text-red-400' : 'text-muted'" role="status" aria-live="polite">
+              {{ saveError || t('common.saving', 'Saving…') }}
+            </p>
+
             <!-- Save Button -->
             <div class="flex justify-end gap-2 pt-4 border-t border-border">
               <button
+                type="button"
                 @click="toggleEdit"
                 class="btn btn-ghost"
                 :disabled="saving"
@@ -187,9 +199,11 @@
                 {{ t('common.cancel') }}
               </button>
               <button
+                type="button"
                 @click="saveProfile"
                 class="btn btn-primary gap-2"
                 :disabled="saving"
+                :aria-busy="saving"
               >
                 <Icon v-if="saving" name="mdi:loading" class="animate-spin" />
                 {{ t('common.save') }}
@@ -313,6 +327,7 @@ const resolvedRole = computed(() => {
 
 const isEditing = ref(false)
 const saving = ref(false)
+const saveError = ref('')
 
 const editForm = reactive({
   display_name: '',
@@ -357,6 +372,7 @@ const toggleEdit = () => {
 
 const saveProfile = async () => {
   saving.value = true
+  saveError.value = ''
   try {
     await $fetch('/api/auth/profile', {
       method: 'PUT',
@@ -367,6 +383,7 @@ const saveProfile = async () => {
     isEditing.value = false
   } catch (err) {
     console.error('Failed to save profile:', err)
+    saveError.value = err?.data?.message || t('profile.saveError', 'Unable to save profile')
   } finally {
     saving.value = false
   }

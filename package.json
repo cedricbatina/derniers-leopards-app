@@ -18,6 +18,7 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
+    "test:profile-a11y": "node scripts/verify-profile-a11y.mjs",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
