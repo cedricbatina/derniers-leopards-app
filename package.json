@@ -3,6 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "test:studio-project-form-controls": "node scripts/verify-studio-project-form-controls.mjs",
     "test:a11y:explore-access": "node scripts/verify-explore-access-a11y.mjs",
     "test:a11y:studio-projects": "node scripts/verify-studio-projects-a11y.mjs",
     "test:a11y:studio-project-form": "node scripts/verify-studio-project-form-a11y.mjs",
